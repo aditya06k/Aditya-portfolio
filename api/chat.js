@@ -22,11 +22,45 @@ Facts:
 - Other: state-level paper presenter (Blockchain & ML); debate winner at WCL Nagpur; district U-15 cricket 2018-19 (taught you focus and handling pressure).
 - Contact: abkulkarni_b23@ce.vjti.ac.in, linkedin.com/in/aditya-kulkarni-32219135a, github.com/aditya06k`;
 
+// Preferred models, tried in order. Groq retires models over time, so if all of
+// these disappear we ask the API which chat models exist and use one of those.
+const PREFERRED = [
+  process.env.GROQ_MODEL,
+  "openai/gpt-oss-120b",
+  "llama-3.3-70b-versatile",
+  "openai/gpt-oss-20b",
+].filter(Boolean);
+let workingModel = null; // cached per warm serverless instance
+
+const isModelMissing = err =>
+  err?.status === 404 || /model_not_found|decommissioned|does not exist/i.test(String(err?.message));
+
+async function discoverModels(client) {
+  try {
+    const { data } = await client.models.list();
+    const ids = data.map(m => m.id).filter(id => !/whisper|tts|guard|playai|orpheus|compound|prompt-guard/i.test(id));
+    const rank = id => (/gpt-oss-120b/.test(id) ? 0 : /70b|maverick|scout/.test(id) ? 1 : /gpt-oss|llama|qwen|kimi/.test(id) ? 2 : 3);
+    return ids.sort((x, y) => rank(x) - rank(y));
+  } catch { return []; }
+}
+
+async function complete(client, model, messages) {
+  const reasoning = /gpt-oss/.test(model);
+  const completion = await client.chat.completions.create({
+    model,
+    messages: [{ role: "system", content: SYSTEM }, ...messages],
+    temperature: 0.6,
+    ...(reasoning ? { reasoning_effort: "low", max_completion_tokens: 800 } : { max_tokens: 220 })
+  });
+  const reply = completion.choices?.[0]?.message?.content?.trim();
+  if (!reply) throw new Error("empty_reply");
+  return reply;
+}
+
 export default async function handler(req, res) {
-  const model = process.env.GROQ_MODEL || "llama-3.1-8b-instant";
   // Health check: open /api/chat in a browser to see if the key is configured.
   if (req.method === "GET") {
-    return res.status(200).json({ status: "ok", key_configured: Boolean(process.env.GROQ_API_KEY), model });
+    return res.status(200).json({ status: "ok", key_configured: Boolean(process.env.GROQ_API_KEY), model: workingModel || PREFERRED[0] });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
   try {
@@ -41,13 +75,25 @@ export default async function handler(req, res) {
     if (!messages.length) return res.status(400).json({ error: "no_messages" });
 
     const client = new Groq({ apiKey: process.env.GROQ_API_KEY });
-    const completion = await client.chat.completions.create({
-      model,
-      messages: [{ role: "system", content: SYSTEM }, ...messages],
-      temperature: 0.6,
-      max_tokens: 220
-    });
-    return res.status(200).json({ reply: completion.choices[0].message.content });
+    let candidates = workingModel ? [workingModel, ...PREFERRED] : [...PREFERRED];
+    let discovered = false, lastErr;
+    for (let i = 0; i < candidates.length && i < 8; i++) {
+      const model = candidates[i];
+      try {
+        const reply = await complete(client, model, messages);
+        workingModel = model;
+        return res.status(200).json({ reply, model });
+      } catch (err) {
+        lastErr = err;
+        if (!isModelMissing(err)) throw err;
+        if (model === workingModel) workingModel = null;
+        if (i === candidates.length - 1 && !discovered) {
+          discovered = true;
+          candidates = candidates.concat((await discoverModels(client)).filter(id => !candidates.includes(id)));
+        }
+      }
+    }
+    throw lastErr;
   } catch (err) {
     console.error("API ERROR:", err);
     return res.status(500).json({ error: "server_error", status: err?.status, detail: String(err?.message || err).slice(0, 300) });
