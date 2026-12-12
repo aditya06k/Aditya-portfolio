@@ -23,6 +23,11 @@ Facts:
 - Contact: abkulkarni_b23@ce.vjti.ac.in, linkedin.com/in/aditya-kulkarni-32219135a, github.com/aditya06k`;
 
 export default async function handler(req, res) {
+  const model = process.env.GROQ_MODEL || "llama-3.1-8b-instant";
+  // Health check: open /api/chat in a browser to see if the key is configured.
+  if (req.method === "GET") {
+    return res.status(200).json({ status: "ok", key_configured: Boolean(process.env.GROQ_API_KEY), model });
+  }
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
   try {
     if (!process.env.GROQ_API_KEY) return res.status(500).json({ error: "GROQ_API_KEY missing" });
@@ -37,7 +42,7 @@ export default async function handler(req, res) {
 
     const client = new Groq({ apiKey: process.env.GROQ_API_KEY });
     const completion = await client.chat.completions.create({
-      model: process.env.GROQ_MODEL || "llama-3.1-8b-instant",
+      model,
       messages: [{ role: "system", content: SYSTEM }, ...messages],
       temperature: 0.6,
       max_tokens: 220
@@ -45,6 +50,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ reply: completion.choices[0].message.content });
   } catch (err) {
     console.error("API ERROR:", err);
-    return res.status(500).json({ error: "server_error" });
+    return res.status(500).json({ error: "server_error", status: err?.status, detail: String(err?.message || err).slice(0, 300) });
   }
 }

@@ -76,7 +76,7 @@
     .tabs .on{border-color:var(--rule-2);background:var(--sheet);color:var(--ink)}
     .tabs .spacer{flex:1}
 
-    h1{font-weight:400;font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
+    h1{font-weight:400;font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--rule);letter-spacing:-.01em}
     .from{font-size:14px;color:var(--ink-3);font-style:italic;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
     .hatnote{font-style:italic;font-size:15.5px;color:var(--ink-2);padding-left:22px;margin:0 0 18px}
     h2{font-weight:400;font-size:28px;line-height:1.2;margin:56px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
@@ -309,7 +309,6 @@
     </div>
 
     <h1>Aditya Kulkarni</h1>
-    <p class="from">From the free portfolio, last edited <span id="edited">recently</span></p>
 
     <div class="grid">
       <article>
@@ -338,7 +337,7 @@
         <div class="ib-title">Aditya Kulkarni</div>
         <figure>
           <img src="Aditya_portfolio.jpg" alt="Portrait of Aditya Kulkarni" />
-          <figcaption>Me, 2025</figcaption>
+          <figcaption>Me, 2025. Smiling because my code ran on the first try.<br><i>It did not run a second time.</i></figcaption>
         </figure>
         <dl>
           <dt>Based in</dt><dd>Mumbai, India</dd>
@@ -589,8 +588,6 @@
     btn.style.transform='rotate(180deg)'; setTimeout(()=>btn.style.transform='',300);
     try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
   });
-  document.getElementById('edited').textContent =
-    new Date(document.lastModified).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 })();
 
 /* ============ Progress, active nav, reveal ============ */
@@ -790,7 +787,7 @@
     let reply;
     try{
       const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-8)})});
-      const d=await r.json(); reply=d.reply;
+      const d=await r.json(); reply=d.reply; if(!reply) console.warn('[chat] API error:',r.status,d);
     }catch(e){}
     reply=reply||fallback(text);
     b.classList.remove('typing'); b.textContent=reply; history.push({role:'assistant',content:reply});
