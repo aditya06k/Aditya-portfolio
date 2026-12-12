@@ -1,5 +1,8 @@
 {
   "name": "aditya-portfolio",
   "version": "1.0.0",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "groq-sdk": "^1.6.0"
+  }
 }

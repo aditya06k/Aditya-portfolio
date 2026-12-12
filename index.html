@@ -3,585 +3,803 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aditya Kulkarni — Portfolio</title>
+  <title>Aditya Kulkarni</title>
+  <meta name="description" content="Aditya Kulkarni — Computer Science undergraduate at VJTI Mumbai. Applied ML, post-quantum security and full-stack systems. SIH 2025 Grand Finalist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    /* ===== Wikipedia-like base ===== */
-    :root{--border:#a2a9b1;--bg:#f8f9fa;--link:#0645ad;--muted:#e9ecef;--text:#202122}
-    html,body{height:100%}
-    body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--text);margin:0;line-height:1.6}
-    a{color:var(--link);text-decoration:none}
-    a:hover{text-decoration:underline}
+    /* ============ Tokens ============ */
+    :root{
+      --paper:#faf8f3; --sheet:#fffdf8; --ink:#1d1b18; --ink-2:#5b564c; --ink-3:#8a8377;
+      --rule:#e2dccf; --rule-2:#cfc7b6; --link:#2f4f9a; --link-v:#6b4a9a;
+      --gold:#a8823a; --gold-soft:rgba(168,130,58,.12); --mark:#fff3cf;
+      --plate:#0f1420; --plate-ink:#e9e1cf; --plate-gold:#d6b46a; --plate-dim:rgba(214,180,106,.3);
+      --shadow:0 1px 2px rgba(29,27,24,.04),0 8px 24px rgba(29,27,24,.06);
+      --serif:"Newsreader",Georgia,"Times New Roman",serif;
+      --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+      color-scheme:light;
+    }
+    @media (prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){
+        --paper:#12110e; --sheet:#181713; --ink:#ece6d8; --ink-2:#b5ad9c; --ink-3:#857e70;
+        --rule:#2c2923; --rule-2:#3b372f; --link:#9db4f0; --link-v:#c4a6ee;
+        --gold:#d6b46a; --gold-soft:rgba(214,180,106,.12); --mark:rgba(214,180,106,.18);
+        --plate:#0b0f18; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+        color-scheme:dark;
+      }
+    }
+    :root[data-theme="dark"]{
+      --paper:#12110e; --sheet:#181713; --ink:#ece6d8; --ink-2:#b5ad9c; --ink-3:#857e70;
+      --rule:#2c2923; --rule-2:#3b372f; --link:#9db4f0; --link-v:#c4a6ee;
+      --gold:#d6b46a; --gold-soft:rgba(214,180,106,.12); --mark:rgba(214,180,106,.18);
+      --plate:#0b0f18; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+      color-scheme:dark;
+    }
 
-    /* Layout */
-    /* sidebar removed */
-    #content{max-width:900px;margin:0 auto;padding:20px;background:#fff;border-left:1px solid var(--border);border-right:1px solid var(--border);position:relative; }
-    #navbar{background:#f5f5f5;border-bottom:1px solid var(--border);padding:10px}
-    h1,h2{border-bottom:1px solid var(--border);padding-bottom:4px;font-weight:400;margin-top:0}
-    ul{margin-top:5px}
-    .section{margin:30px 0}
-    .header-box{border:1px solid var(--border);padding:10px;background:#f5f5f5}
+    /* ============ Base ============ */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:72px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;
+      font-optical-sizing:auto;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+    a{color:var(--link);text-decoration:none;text-underline-offset:3px}
+    a:hover{text-decoration:underline;text-decoration-thickness:1px}
+    ::selection{background:var(--mark)}
+    .mono{font-family:var(--mono);font-size:.72em;letter-spacing:.02em}
+    .muted{color:var(--ink-2)}
+    img{max-width:100%;display:block}
+
+    /* progress hairline */
+    #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60;transition:width .1s linear}
+
+    /* ============ Top bar ============ */
+    .topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 86%,transparent);
+      backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--rule)}
+    .topbar-in{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+    .wordmark{font-weight:600;font-size:17px;color:var(--ink);letter-spacing:.01em;white-space:nowrap}
+    .wordmark span{font-style:italic;font-weight:400;color:var(--ink-3)}
+    .wordmark:hover{text-decoration:none}
+    .topnav{display:flex;gap:18px;margin-left:auto;font-size:15px;overflow-x:auto;scrollbar-width:none}
+    .topnav::-webkit-scrollbar{display:none}
+    .topnav a{color:var(--ink-2);white-space:nowrap}
+    .topnav a.active{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+    .iconbtn{border:1px solid var(--rule-2);background:transparent;color:var(--ink-2);border-radius:999px;width:32px;height:32px;
+      display:grid;place-items:center;cursor:pointer;flex:none;transition:color .2s,border-color .2s,transform .3s}
+    .iconbtn:hover{color:var(--gold);border-color:var(--gold)}
+    .iconbtn svg{width:16px;height:16px}
+
+    /* ============ Page ============ */
+    .page{max-width:1120px;margin:0 auto;padding:28px 24px 80px}
+    .tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule-2);font-size:14px;margin-bottom:22px}
+    .tabs a,.tabs button{padding:6px 14px;border:1px solid transparent;border-bottom:0;color:var(--link);background:none;
+      font:inherit;cursor:pointer;border-radius:4px 4px 0 0;margin-bottom:-1px}
+    .tabs .on{border-color:var(--rule-2);background:var(--sheet);color:var(--ink)}
+    .tabs .spacer{flex:1}
+
+    h1{font-weight:400;font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
+    .from{font-size:14px;color:var(--ink-3);font-style:italic;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+    .hatnote{font-style:italic;font-size:15.5px;color:var(--ink-2);padding-left:22px;margin:0 0 18px}
+    h2{font-weight:400;font-size:28px;line-height:1.2;margin:56px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+    h2 .num{font-family:var(--mono);font-size:13px;color:var(--gold);margin-right:10px;vertical-align:4px}
+    h3{font-size:20px;font-weight:600;margin:28px 0 6px}
+    p{margin:0 0 14px}
+
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:40px;align-items:start}
+
+    /* Lead */
+    .lead p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;padding:6px 8px 0 0;color:var(--gold);font-weight:500}
+
+    /* Contents box */
+    .toc{display:inline-block;border:1px solid var(--rule);background:var(--sheet);padding:12px 22px 12px 18px;margin:10px 0 4px;font-size:15px;border-radius:2px}
+    .toc b{display:block;text-align:center;font-weight:600;margin-bottom:4px}
+    .toc ol{margin:0;padding-left:20px;counter-reset:t;list-style:none}
+    .toc li{counter-increment:t}
+    .toc li::before{content:counter(t) "  ";font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-right:4px}
 
     /* Infobox */
-    .infobox{
-  position:absolute;
-  right:-300px;       /* pushes it outside the main content column */
-  top:40px;          /* aligns with your name heading */
-  width:260px;
-  font-size:14px;
-  border:1px solid var(--border);
-  background:var(--bg);
-  border-collapse:collapse;
-}
+    .infobox{position:sticky;top:76px;border:1px solid var(--rule);background:var(--sheet);font-size:14.5px;line-height:1.45;box-shadow:var(--shadow)}
+    .infobox .ib-title{text-align:center;font-weight:600;font-size:18px;padding:10px;border-bottom:1px solid var(--rule)}
+    .infobox figure{margin:0;padding:12px 12px 6px;text-align:center}
+    .infobox figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;filter:saturate(.92)}
+    .infobox figcaption{font-size:13px;color:var(--ink-3);margin-top:6px}
+    .infobox dl{margin:0;padding:6px 14px 12px;display:grid;grid-template-columns:96px 1fr;gap:7px 10px}
+    .infobox dt{font-weight:600;color:var(--ink)}
+    .infobox dd{margin:0;color:var(--ink-2)}
+    .ib-head{grid-column:1/-1;text-align:center;background:var(--gold-soft);font-weight:600;padding:3px;margin:4px -14px 0;font-size:13.5px}
 
+    /* whimsy: citation needed */
+    .cn{font-size:.62em;vertical-align:super;font-style:italic;white-space:nowrap}
+    .cn a{color:var(--link);cursor:help}
 
+    /* footnote refs + popover */
+    sup.ref{font-size:.65em;line-height:0}
+    sup.ref a{padding:0 1px}
+    .pop{position:absolute;z-index:70;max-width:320px;background:var(--sheet);border:1px solid var(--rule-2);box-shadow:var(--shadow);
+      padding:10px 12px;font-size:14px;line-height:1.45;border-radius:4px;opacity:0;transform:translateY(4px);pointer-events:none;transition:.15s}
+    .pop.show{opacity:1;transform:none;pointer-events:auto}
 
+    /* ============ Cartography plate ============ */
+    .plate{background:var(--plate);color:var(--plate-ink);border-radius:6px;overflow:hidden;position:relative;margin-top:8px;
+      box-shadow:0 20px 50px -20px rgba(10,14,24,.55)}
+    .plate::before{content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(600px 400px at var(--mx,30%) var(--my,40%),rgba(214,180,106,.09),transparent 70%)}
+    .plate-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0}
+    .map-wrap{position:relative;padding:18px 10px 10px 18px}
+    #map{width:100%;height:auto;display:block;overflow:visible}
+    #map .land{fill:var(--plate-dim)}
+    #map .grat{stroke:rgba(214,180,106,.07);stroke-width:1;fill:none}
+    #map .city{fill:rgba(233,225,207,.45);font:500 9px var(--mono);letter-spacing:.18em}
+    #map .edge{stroke:var(--plate-gold);stroke-width:1.1;fill:none;opacity:.55;stroke-dasharray:3 4}
+    #map .edge-draw{stroke:var(--plate-gold);stroke-width:1.2;fill:none;opacity:.8}
+    #map .star{cursor:pointer;outline:none}
+    #map .star .halo{fill:var(--plate-gold);opacity:.14;transition:r .3s,opacity .3s}
+    #map .star .core{fill:#fff6dc;filter:drop-shadow(0 0 4px rgba(214,180,106,.9))}
+    #map .star .yr{fill:var(--plate-gold);font:500 9.5px var(--mono);opacity:.85}
+    #map .star.on .halo{opacity:.35}
+    #map .star .tw{transform-box:fill-box;transform-origin:center;animation:tw 3.2s ease-in-out infinite}
+    #map .star.now .pulse{fill:none;stroke:var(--plate-gold);transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+    @keyframes tw{0%,100%{transform:scale(1)}50%{transform:scale(.72)}}
+    @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+    .compass{position:absolute;left:24px;bottom:18px;opacity:.5}
+    .legend{padding:26px 26px 22px 10px;display:flex;flex-direction:column}
+    .plate-kicker{font:500 11px var(--mono);letter-spacing:.2em;color:var(--plate-gold);text-transform:uppercase;margin-bottom:6px}
+    .plate-title{font-size:26px;font-style:italic;line-height:1.15;margin:0 0 6px}
+    .plate-sub{font-size:14.5px;color:rgba(233,225,207,.62);margin:0 0 16px}
+    .stops{list-style:none;margin:0;padding:0;position:relative}
+    .stops::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:rgba(214,180,106,.25)}
+    .stops li{position:relative;padding:8px 10px 8px 26px;border-radius:4px;cursor:pointer;transition:background .25s}
+    .stops li::before{content:"";position:absolute;left:1px;top:16px;width:9px;height:9px;border-radius:50%;border:1px solid var(--plate-gold);background:var(--plate);transition:.25s}
+    .stops li.on{background:rgba(214,180,106,.08)}
+    .stops li.on::before{background:var(--plate-gold);box-shadow:0 0 10px rgba(214,180,106,.8)}
+    .stops .when{font:500 11px var(--mono);color:var(--plate-gold);letter-spacing:.06em}
+    .stops .what{display:block;font-size:16.5px;line-height:1.3}
+    .stops .det{display:block;font-size:13.5px;color:rgba(233,225,207,.6);max-height:0;overflow:hidden;transition:max-height .35s}
+    .stops li.on .det{max-height:60px}
+    .plate-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:12px}
+    .playbtn{font:500 12px var(--mono);letter-spacing:.08em;color:var(--plate-gold);background:transparent;border:1px solid rgba(214,180,106,.45);
+      padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:.2s}
+    .playbtn:hover{background:rgba(214,180,106,.1)}
+    .plate-foot small{font:400 11px var(--mono);color:rgba(233,225,207,.4)}
+    .plate-caption{font-size:14px;color:var(--ink-3);font-style:italic;margin-top:8px}
 
-    /* Chatbot */
-    .chatbot-toggle{position:fixed;right:18px;bottom:18px;border:1px solid var(--border);background:var(--bg);padding:10px 14px;cursor:pointer;font-family:inherit;border-radius:4px}
-    .chatbot-panel{position:fixed;right:18px;bottom:70px;width:320px;max-height:60vh;background:#fff;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.1);display:none;flex-direction:column}
-    .chatbot-header{background:var(--muted);border-bottom:1px solid var(--border);padding:8px 10px}
-    .chatbot-messages{padding:10px;overflow:auto;height:300px}
-    .chatbot-input{display:flex;border-top:1px solid var(--border)}
-    .chatbot-input textarea{flex:1;border:0;padding:8px;resize:none;font-family:inherit}
-    .chatbot-input button{border-left:1px solid var(--border);background:#f5f5f5;padding:0 12px;cursor:pointer}
-    .msg{margin-bottom:10px}
-    .msg b{font-weight:600}
+    /* ============ Lists / entries ============ */
+    .entries{list-style:none;padding:0;margin:0}
+    .entry{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px dashed var(--rule)}
+    .entry:first-child{border-top:0}
+    .entry .when{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:5px}
+    .entry b{font-weight:600}
 
-    /* Diagnostics badge */
-    .badge{display:inline-block;padding:2px 6px;border:1px solid var(--border);background:#fff;margin-left:6px;font-size:12px}
+    /* ============ Projects ============ */
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+    .chip{font:500 12px var(--mono);letter-spacing:.04em;border:1px solid var(--rule-2);background:transparent;color:var(--ink-2);
+      padding:5px 11px;border-radius:999px;cursor:pointer;transition:.2s}
+    .chip:hover{border-color:var(--gold);color:var(--ink)}
+    .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{position:relative;border:1px solid var(--rule);background:var(--sheet);padding:18px 20px 16px;border-radius:4px;
+      transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+    .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--rule-2)}
+    .card.feature{grid-column:1/-1;background:linear-gradient(135deg,var(--sheet),var(--gold-soft))}
+    .card .meta{display:flex;align-items:center;gap:10px;font:500 11.5px var(--mono);color:var(--ink-3);margin-bottom:6px}
+    .card .lang{display:inline-flex;align-items:center;gap:6px}
+    .card .lang i{width:9px;height:9px;border-radius:50%;display:inline-block}
+    .card h3{margin:0 0 6px;font-size:21px;line-height:1.25}
+    .card h3 small{font-weight:400;font-style:italic;color:var(--ink-3);font-size:15px}
+    .card p{font-size:16px;color:var(--ink-2);margin:0 0 12px}
+    .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+    .card .tags span{font:400 11px var(--mono);color:var(--ink-2);background:var(--gold-soft);padding:2px 7px;border-radius:3px}
+    .card .links{display:flex;gap:14px;font-size:14.5px;margin-top:12px}
+    .badge{position:absolute;top:-10px;right:16px;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;
+      background:var(--gold);color:#1a1408;padding:3px 9px;border-radius:2px}
+    .card.hide{display:none}
+    .earlier{margin-top:22px;font-size:16px}
+    .earlier summary{cursor:pointer;color:var(--ink-2);font-style:italic}
 
-    @media (max-width: 900px){
-      #sidebar{position:static;width:auto;height:auto;border-right:0}
-      #content{margin:0}
-      .infobox{float:none;margin:10px 0}
+    /* ============ Achievements ============ */
+    .honours{list-style:none;margin:0;padding:0;display:grid;gap:0}
+    .honour{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;border-top:1px dashed var(--rule)}
+    .honour:first-child{border-top:0}
+    .honour .glyph{font-size:22px;color:var(--gold);text-align:center;line-height:1}
+    .honour b{font-weight:600}
+    .honour .yr{font:500 12px var(--mono);color:var(--ink-3)}
+    .pull{margin:26px 0 0;padding:4px 0 4px 22px;border-left:2px solid var(--gold);font-size:21px;font-style:italic;line-height:1.5;color:var(--ink)}
+    .pull cite{display:block;margin-top:8px;font-size:14.5px;font-style:normal;color:var(--ink-3)}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}
+    .gallery:empty{display:none}
+    .gallery figure{margin:0;border:1px solid var(--rule);background:var(--sheet);padding:8px;border-radius:3px;cursor:zoom-in;transition:transform .25s}
+    .gallery figure:hover{transform:rotate(-.6deg) translateY(-2px)}
+    .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border-radius:2px}
+    .gallery figcaption{font-size:13.5px;color:var(--ink-2);padding:8px 2px 2px;line-height:1.4}
+    .lightbox{position:fixed;inset:0;background:rgba(10,10,8,.86);display:none;place-items:center;z-index:90;padding:24px;cursor:zoom-out}
+    .lightbox.open{display:grid}
+    .lightbox img{max-height:86vh;max-width:min(1100px,100%);border-radius:3px}
+    .lightbox p{color:#e9e1cf;text-align:center;font-style:italic;margin-top:10px}
+
+    /* ============ Skills ============ */
+    .skills{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 18px;font-size:16.5px}
+    .skills dt{font-weight:600}
+    .skills dd{margin:0;color:var(--ink-2)}
+
+    /* References */
+    .refs{font-size:15px;color:var(--ink-2);padding-left:22px}
+    .refs li{margin-bottom:4px}
+    .refs li:target{background:var(--mark)}
+
+    footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+
+    /* reveal */
+    .rv{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+    .rv.in{opacity:1;transform:none}
+
+    /* ============ Talk (chat) ============ */
+    .talk-fab{position:fixed;right:20px;bottom:20px;z-index:55;font:500 13px var(--mono);letter-spacing:.04em;background:var(--ink);color:var(--paper);
+      border:0;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+    .talk-fab:hover{transform:translateY(-1px)}
+    .talk{position:fixed;right:20px;bottom:72px;width:min(360px,calc(100vw - 32px));height:min(480px,70vh);z-index:56;background:var(--sheet);
+      border:1px solid var(--rule-2);border-radius:6px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+    .talk.open{display:flex}
+    .talk header{padding:10px 14px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+    .talk header b{font-weight:600}
+    .talk header small{display:block;font-size:12px;color:var(--ink-3);font-style:italic}
+    .talk .msgs{flex:1;overflow:auto;padding:12px 14px;font-size:15.5px}
+    .msg{margin:0 0 12px;max-width:88%}
+    .msg.me{margin-left:auto;text-align:right}
+    .msg .who{display:block;font:500 10.5px var(--mono);letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+    .msg .bubble{display:inline-block;text-align:left;padding:7px 11px;border-radius:10px;background:var(--gold-soft)}
+    .msg.me .bubble{background:var(--ink);color:var(--paper)}
+    .talk .sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+    .talk form{display:flex;border-top:1px solid var(--rule)}
+    .talk textarea{flex:1;border:0;padding:10px 14px;resize:none;font:inherit;font-size:15.5px;background:transparent;color:var(--ink);outline:none}
+    .talk form button{border:0;border-left:1px solid var(--rule);background:transparent;color:var(--link);padding:0 16px;cursor:pointer;font:inherit}
+    .typing::after{content:"…";animation:dots 1s steps(3) infinite}
+    @keyframes dots{0%{content:"."}33%{content:".."}66%{content:"..."}}
+
+    /* ============ Responsive ============ */
+    @media (max-width:960px){
+      .grid{grid-template-columns:1fr}
+      .infobox{position:static;max-width:420px;margin:0 auto;order:-1}
+      .plate-in{grid-template-columns:1fr}
+      .legend{padding:6px 20px 22px}
     }
-    /* Fun Cartography styles */
-    #fun-cartography{padding:0;border:1px solid var(--border)}
-    #fun-cartography h2{border:0}
-    #globe-wrapper{position:relative}
-    .glow{position:absolute;inset:0;pointer-events:none}
-    .fc-card{position:absolute;max-width:260px;border:1px solid var(--border);background:#0b0b0b;color:#f1e6d0;padding:10px;border-radius:8px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35));font-family:Georgia,serif}
-    .fc-card h4{margin:0 0 4px 0;font-weight:600}
-    </style>
+    @media (max-width:640px){
+      body{font-size:17px}
+      .topbar-in,.page{padding-left:16px;padding-right:16px}
+      .wordmark span{display:none}
+      .projects{grid-template-columns:1fr}
+      .entry{grid-template-columns:1fr;gap:2px}
+      .skills{grid-template-columns:1fr;gap:2px 0}
+      .skills dd{margin-bottom:10px}
+      .honour{grid-template-columns:32px minmax(0,1fr)}
+      .honour .yr{grid-column:2}
+      .tabs a,.tabs button{padding:6px 10px}
+      .compass{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .rv{opacity:1;transform:none}
+    }
+  </style>
 </head>
 <body>
-  <!-- Left navigation (Wikipedia style) -->
-  
+  <div id="progress"></div>
 
-  <!-- Top nav -->
-  <div id="navbar">
-    <a href="#education">Education</a> |
-    <a href="#coursework">Coursework</a> |
-    <a href="#experience">Experience</a> |
-    <a href="#projects">Projects</a> |
-    <a href="#skills">Skills</a> |
-    <a href="#leadership">Leadership</a> |
-    <a href="#achievements">Achievements</a>
-  </div>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="wordmark" href="#top">Aditya Kulkarni <span>— the encyclopedia</span></a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#cartography">Cartography</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+      </nav>
+      <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode" title="Lights out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
 
-  <main id="content">
-    <h1>Aditya Kulkarni </h1>
-
-    <!-- Wikipedia-like infobox -->
-    <table class="infobox" role="table" aria-label="Profile infobox">
-      <tr><th>Aditya Kulkarni</th></tr>
-      <tr>
-  <td style="text-align:center; padding:6px;">
-    <img src="Aditya_portfolio.jpg" alt="Aditya Kulkarni" style="width:180px; border-radius:6px;">
-  </td>
-</tr>
-
-      <tr><td><strong>Field:</strong> Computer Science</td></tr>
-      <tr><td><strong>Location:</strong> Mumbai, India</td></tr>
-      <tr><td><strong>Email:</strong><br><a href="mailto:abkulkarni_b23@ce.vjti.ac.in">abkulkarni_b23@ce.vjti.ac.in</a></td></tr>
-      <tr><td><strong>LinkedIn:</strong><br><a href="https://linkedin.com/in/aditya-kulkarni-32219135a/">Profile</a></td></tr>
-    </table>
-
-    <div class="header-box">
-      <p><strong>Computer Science Undergraduate</strong> — Bridging Technology, Business, and Management in Global Finance</p>
-      <p>Mumbai, India<br>
-        <strong>Email:</strong> <a href="mailto:abkulkarni_b23@ce.vjti.ac.in">abkulkarni_b23@ce.vjti.ac.in</a><br>
-        <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/aditya-kulkarni-32219135a/">linkedin.com/in/aditya-kulkarni-32219135a/</a>
-      </p>
+  <main class="page" id="top">
+    <div class="tabs" role="tablist">
+      <a class="on" href="#top">Article</a>
+      <button type="button" id="talkTab">Talk</button>
+      <span class="spacer"></span>
+      <a href="https://github.com/aditya06k" target="_blank" rel="noopener">View source</a>
+      <a href="https://linkedin.com/in/aditya-kulkarni-32219135a/" target="_blank" rel="noopener">Connect</a>
     </div>
 
-    <!-- ===== LIGHTWEIGHT FUN CARTOGRAPHY GLOBE SECTION (enhanced) ===== -->
-<!-- ===== LIGHTWEIGHT FUN CARTOGRAPHY (Option B — no external libs) ===== -->
-<section class="section" id="fun-cartography">
-  <h2 style="text-align:center;background:#000;color:#f5f5f5;padding:20px 0;border:0;font-style:italic;"> Cartography — A Celestial Map of My Journey</h2>
-    <div style="display:flex;justify-content:center;align-items:center;padding:20px 0;background:#111;">
-  <div id="globe-wrapper" style="width:100%;height:450px;background:#000;border:1px solid #222;position:relative;overflow:hidden;">
-    <canvas id="globeCanvas" style="display:block;width:100%;height:100%;"></canvas>
-    <div id="card-intern" class="fc-card">
-  <svg class="card-arrow" width="2" height="40" style="position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);">
-    <line x1="1" y1="0" x2="1" y2="35" stroke="#c6a86b" stroke-width="2"/>
-    <circle cx="1" cy="38" r="3" fill="#c6a86b"/>
-  </svg>
-  <h4>RB Tech Internship</h4>
-  <div>Full-stack web • 2024</div>
-</div>
+    <h1>Aditya Kulkarni</h1>
+    <p class="from">From the free portfolio, last edited <span id="edited">recently</span></p>
+    <p class="hatnote">This article is about the software engineer. For the U-15 district cricketer, see <a href="#cartography">§ Cartography</a>.</p>
 
-<div id="card-diploma" class="fc-card">
-  <svg class="card-arrow" width="2" height="40" style="position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);">
-    <line x1="1" y1="0" x2="1" y2="35" stroke="#c6a86b" stroke-width="2"/>
-    <circle cx="1" cy="38" r="3" fill="#c6a86b"/>
-  </svg>
-  <h4>Diploma — GPN</h4>
-  <div>Government Polytechnic Nagpur</div>
-</div>
+    <div class="grid">
+      <article>
+        <section class="lead">
+          <p><b>Aditya Kulkarni</b> is an Indian computer science undergraduate at the <a href="https://vjti.ac.in" target="_blank" rel="noopener">Veermata Jijabai Technological Institute</a> (VJTI), Mumbai. His work spans applied machine learning, post-quantum security and full-stack systems for finance and the public sector. He is best known as team lead of <a href="#p-jal">Jal Shakti</a>, a groundwater forecasting platform that reached the Grand Finale of the Smart India Hackathon 2025,<sup class="ref"><a href="#ref-1">[1]</a></sup> and for <a href="#p-cryptoshift">CryptoShift</a>, a quantum-safe migration framework for financial systems that placed 1st Runner-Up at IEEE YESIST12.</p>
+          <p>Before VJTI he completed a Diploma in Information Technology at Government Polytechnic, Nagpur, with 95.45% and a State Merit Rank of 170. He has described his aim as bridging technology, business and management in global finance, and he reportedly writes code that compiles on the first try.<span class="cn">[<a href="#" data-tip="Source: trust me. Peer review pending.">citation needed</a>]</span></p>
+        </section>
 
-<div id="card-vjti" class="fc-card">
-  <svg class="card-arrow" width="2" height="40" style="position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);">
-    <line x1="1" y1="0" x2="1" y2="35" stroke="#c6a86b" stroke-width="2"/>
-    <circle cx="1" cy="38" r="3" fill="#c6a86b"/>
-  </svg>
-  <h4>VJTI B.Tech CSE</h4>
-  <div>2024 — Present</div>
-</div>
+        <nav class="toc" aria-label="Contents">
+          <b>Contents</b>
+          <ol>
+            <li><a href="#cartography">Cartography</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+      </article>
 
-<div id="card-cricket" class="fc-card">
-  <svg class="card-arrow" width="2" height="40" style="position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);">
-    <line x1="1" y1="0" x2="1" y2="35" stroke="#c6a86b" stroke-width="2"/>
-    <circle cx="1" cy="38" r="3" fill="#c6a86b"/>
-  </svg>
-  <h4>District Cricket U-15</h4>
-  <div>2018 — 2019</div>
-</div>
-    </div>
-  </div>
-
-  <!-- Timeline under the globe -->
-  <div id="fc-timeline" style="background:#070707;color:#e8e6e3;padding:18px 16px;border-top:1px solid #222;">
-    <div style="max-width:760px;margin:0 auto;">
-      <div class="fc-line" style="position:relative;height:2px;background:#2a2a2a;margin:14px 0 22px 0;">
-        <span class="fc-dot" id="dot-cricket" style="position:absolute;left:5%;top:-5px;width:12px;height:12px;border-radius:50%;background:#c6a86b;box-shadow:0 0 8px rgba(198,168,107,.6);"></span>
-        <span class="fc-dot" id="dot-diploma" style="position:absolute;left:38%;top:-5px;width:12px;height:12px;border-radius:50%;background:#c6a86b;box-shadow:0 0 8px rgba(198,168,107,.6);"></span>
-        <span class="fc-dot" id="dot-intern" style="position:absolute;left:62%;top:-5px;width:12px;height:12px;border-radius:50%;background:#c6a86b;box-shadow:0 0 8px rgba(198,168,107,.6);"></span>
-        <span class="fc-dot" id="dot-vjti" style="position:absolute;left:90%;top:-5px;width:12px;height:12px;border-radius:50%;background:#c6a86b;box-shadow:0 0 8px rgba(198,168,107,.6);"></span>
-        <div class="fc-scan" id="fcScan" style="position:absolute;left:-10%;top:-6px;width:10%;height:14px;background:linear-gradient(90deg, rgba(198,168,107,0) 0%, rgba(198,168,107,.25) 50%, rgba(198,168,107,0) 100%);animation:scan 6s linear infinite;"></div>
-      </div>
-      <div class="fc-txt" style="display:flex;justify-content:space-between;font-size:14px;opacity:.95">
-        <div id="lbl-cricket">2018–2019<br><b>District Cricket U‑15</b></div>
-        <div id="lbl-diploma">2021–2024<br><b>Diploma — GPN</b></div>
-        <div id="lbl-intern">2024<br><b>Intern — RB Tech</b></div>
-        <div id="lbl-vjti">2024–Present<br><b>VJTI CSE</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-  .label-card{max-width:240px;border:1px solid #a2a9b1;background:#0b0b0b;color:#f1e6d0;padding:10px 12px;border-radius:10px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35));font-family:Georgia,serif;opacity:.95}
-  .label-card h4{margin:0 0 4px 0;font-weight:600;font-size:15px}
-</style>
-
-<script>
-(function(){
-  // ===== Lightweight Globe (Option B — fixed, self‑contained) =====
-  const wrap   = document.getElementById('globe-wrapper');
-  const canvas = document.getElementById('globeCanvas');
-  const ctx    = canvas.getContext('2d');
-
-  // cards
-  const cardIntern  = document.getElementById('card-intern');
-  const cardDiploma = document.getElementById('card-diploma');
-  const cardVJTI    = document.getElementById('card-vjti');
-  const cardCricket = document.getElementById('card-cricket');
-
-  const DPR = Math.max(1, Math.min(window.devicePixelRatio||1, 2));
-
-  // camera / motion
- let yaw = 0.6, pitch = 0.2;           // radians
-let zoom = 3.2;                        // increased for better framing
-  const fov = 420;                       // perspective factor
-  let dragging=false, lastX=0, lastY=0, autoRotate=true;
-
-  // base sphere scale
-  const BASE_R = 100; //model radius units (increased for better visibility)
-  let SCALE = 1;     // computed per frame based on viewport
-
-  // listeners
-  wrap.addEventListener('mousedown', e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; autoRotate=false; });
-  window.addEventListener('mouseup',  ()=>{ dragging=false; autoRotate=true; });
-  window.addEventListener('mousemove', e=>{
-    if(!dragging) return;
-    const dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
-    yaw += dx*0.005;  
-    pitch += dy*0.005;
-    const LIM=Math.PI/2-0.01; pitch=Math.max(-LIM, Math.min(LIM, pitch));
-  });
-  // No wheel zoom per request
-
-  // sizing
-  function fit(){
-    const r = wrap.getBoundingClientRect();
-    canvas.width  = Math.floor(r.width * DPR);
-    canvas.height = Math.floor(r.height* DPR);
-    canvas.style.width  = r.width + 'px';
-    canvas.style.height = r.height+ 'px';
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-  }
-  window.addEventListener('resize', ()=>{ fit(); buildStars(); });
-  fit();
-
-  // helpers
-  function rotX(p,a){ const s=Math.sin(a), c=Math.cos(a); return [ p[0], c*p[1]-s*p[2], s*p[1]+c*p[2] ]; }
-  function rotY(p,a){ const s=Math.sin(a), c=Math.cos(a); return [  c*p[0]+s*p[2], p[1], -s*p[0]+c*p[2] ]; }
-  function project(p){
-    const px=p[0]*SCALE, py=p[1]*SCALE, pz=p[2]*SCALE;
-    const d = zoom + pz; const k = fov / d;
-    return [ (W/2)+px*k, (H/2)-py*k, d ]; // return x,y,depth
-  }
-  function latLon(lat,lon,r){
-    const phi=(90-lat)*Math.PI/180, th=(lon+180)*Math.PI/180;
-    return [ -r*Math.sin(phi)*Math.cos(th), r*Math.cos(phi), r*Math.sin(phi)*Math.sin(th) ];
-  }
-
-  // build sphere rings (recomputed when SCALE changes significantly)
-  const meridians=[], latitudes=[];
-  function buildSphere(){
-    meridians.length=0; latitudes.length=0;
-    for(let i=0;i<12;i++){ const a=i*Math.PI*2/12; const ring=[]; for(let t=-Math.PI/2;t<=Math.PI/2;t+=0.05){ ring.push([BASE_R*Math.cos(t)*Math.cos(a), BASE_R*Math.sin(t), BASE_R*Math.cos(t)*Math.sin(a)]);} meridians.push(ring); }
-    for(let j=-60;j<=60;j+=30){ const lat=j*Math.PI/180; const ring=[]; for(let a=0;a<Math.PI*2;a+=0.05){ ring.push([BASE_R*Math.cos(lat)*Math.cos(a), BASE_R*Math.sin(lat), BASE_R*Math.cos(lat)*Math.sin(a)]);} latitudes.push(ring); }
-  }
-  buildSphere();
-
-  // pins (Jia gold aesthetic, your locations)
-  // pins (Jia gold aesthetic, your locations with offsets to prevent overlap)
-  const pinIntern  = latLon(21.15,79.09,BASE_R*1.01); // RB Tech — Nagpur
-  const pinDiploma = latLon(21.15,79.09,BASE_R*1.01); // GPN — Nagpur
-  const pinVJTI    = latLon(19.02,72.84,BASE_R*1.01); // VJTI — Mumbai
-  const pinCricket = latLon(20.70,77.00,BASE_R*1.01); // Vidarbha region
-
-  // Card offsets to prevent overlap (in pixels)
-  const cardOffsets = {
-    intern:  { x: 60, y: -80 },
-    diploma: { x: -60, y: 60 },
-    vjti:    { x: 80, y: -20 },
-    cricket: { x: -80, y: -60 }
-  };
-
-  // timeline highlight
-  function highlightTimeline(id){
-    ['dot-cricket','dot-diploma','dot-intern','dot-vjti'].forEach(d=>{ const el=document.getElementById(d); if(el){ el.style.transform='scale(1)'; el.style.boxShadow='0 0 8px rgba(198,168,107,.6)'; }});
-    const el=document.getElementById(id); if(el){ el.style.transform='scale(1.5)'; el.style.boxShadow='0 0 18px rgba(198,168,107,.95)'; }
-    const scan=document.getElementById('fcScan'); if(scan){ const map={'dot-cricket':'5%','dot-diploma':'38%','dot-intern':'62%','dot-vjti':'90%'}; scan.style.animation='none'; scan.style.left=map[id]||'62%'; setTimeout(()=>scan.style.animation='scan 6s linear infinite',120); }
-  }
-  cardIntern.addEventListener('click', ()=> highlightTimeline('dot-intern'));
-  cardDiploma.addEventListener('click', ()=> highlightTimeline('dot-diploma'));
-  cardVJTI.addEventListener('click',    ()=> highlightTimeline('dot-vjti'));
-  cardCricket.addEventListener('click', ()=> highlightTimeline('dot-cricket'));
-
-  // stars
-  let W=0,H=0,t=0, stars=[];
-  function buildStars(){ const r=wrap.getBoundingClientRect(); const count=Math.max(80, Math.floor((r.width*r.height)/9000)); stars=Array.from({length:count},()=>({x:Math.random(),y:Math.random(),a:0.6+0.4*Math.random(),r:0.5+Math.random()*1.2})); }
-  buildStars();
-
-  // drawing helpers
-  function drawRing(points){
-    let first=true; ctx.beginPath();
-    for(const P of points){
-      const p=rotY(rotX(P,pitch),yaw); const pr=project(p);
-      if(pr[2] < 0.6){ first=true; continue; } // clip near/back -> no streaks
-      if(first){ ctx.moveTo(pr[0],pr[1]); first=false; } else ctx.lineTo(pr[0],pr[1]);
-    }
-    ctx.stroke();
-  }
-  function placeCard(cardEl, rp, pr, offsetKey){
-    const front = rp[2] > 0;
-    const offset = cardOffsets[offsetKey] || { x: 0, y: 0 };
-    cardEl.style.left = (pr[0] + offset.x) + 'px';
-    cardEl.style.top = (pr[1] + offset.y) + 'px';
-    cardEl.style.opacity = front ? 0.98 : 0.15;
-    cardEl.style.pointerEvents = front ? 'auto' : 'none';
-    
-    // Update arrow visibility and position
-    const arrow = cardEl.querySelector('.card-arrow');
-    if(arrow){
-      arrow.style.opacity = front ? 0.9 : 0.2;
-      // Rotate arrow to point toward pin
-      const dx = -offset.x;
-      const dy = -offset.y;
-      const angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
-      arrow.style.transform = `translateX(-50%) rotate(${angle}deg)`;
-    }
-  }
-
-  function draw(){
-    const r = wrap.getBoundingClientRect(); W=r.width; H=r.height;
-    SCALE = Math.min(W,H)/3.5 / BASE_R; // adjusted scale for better fit
-
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
-
-    // stars
-    for(const s of stars){ const sx=s.x*W, sy=s.y*H; ctx.globalAlpha=s.a*(0.8+0.2*Math.sin(t*0.02+sx*0.01)); ctx.beginPath(); ctx.arc(sx,sy,s.r,0,Math.PI*2); ctx.fillStyle='#c6a86b'; ctx.fill(); }
-    ctx.globalAlpha=1;
-
-    // glow
-    const Rv = BASE_R*SCALE; const rg=ctx.createRadialGradient(W/2,H/2,Rv*0.5,W/2,H/2,Rv*0.95);
-    const pulse=0.10+0.02*Math.sin(t*0.04); rg.addColorStop(0,`rgba(198,168,107,${pulse})`); rg.addColorStop(1,'rgba(198,168,107,0)');
-    ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(W/2,H/2,Rv*1.05,0,Math.PI*2); ctx.fill();
-
-    ctx.strokeStyle='rgba(198,168,107,0.75)'; ctx.lineWidth=1;
-    meridians.forEach(drawRing); latitudes.forEach(drawRing);
-
-    // pins + cards
-   // pins + cards with arrows
-    let rp = rotY(rotX(pinIntern,pitch),yaw); let pr = project(rp);
-    ctx.fillStyle = `rgba(198,168,107,${0.6*(rp[2]>0)+0.2})`; ctx.beginPath(); ctx.arc(pr[0], pr[1], 4, 0, Math.PI*2); ctx.fill();
-    placeCard(cardIntern, rp, pr, 'intern');
-
-    rp = rotY(rotX(pinDiploma,pitch),yaw); pr = project(rp); 
-    ctx.beginPath(); ctx.arc(pr[0], pr[1], 4, 0, Math.PI*2); ctx.fill(); 
-    placeCard(cardDiploma, rp, pr, 'diploma');
-    
-    rp = rotY(rotX(pinVJTI,pitch),yaw);    pr = project(rp); 
-    ctx.beginPath(); ctx.arc(pr[0], pr[1], 4, 0, Math.PI*2); ctx.fill(); 
-    placeCard(cardVJTI, rp, pr, 'vjti');
-    
-    rp = rotY(rotX(pinCricket,pitch),yaw); pr = project(rp); 
-    ctx.beginPath(); ctx.arc(pr[0], pr[1], 4, 0, Math.PI*2); ctx.fill(); 
-    placeCard(cardCricket, rp, pr, 'cricket');
-
-    t+=1;
-  }
-
-  function animate(){ if(autoRotate) yaw += 0.003; draw(); requestAnimationFrame(animate); }
-  animate();
-})();
-
-// keyframes for scan bar (kept)
-const __style = document.createElement('style');
-__style.textContent='@keyframes scan{0%{left:-10%;}100%{left:110%;}}';
-document.head.appendChild(__style);
-</script>
-
-    <section class="section" id="education">
-      <h2>Education</h2>
-      <ul>
-        <li><strong><a href="https://www.google.com/search?q=VJTI+Mumbai">Veermata Jijabai Technological Institute (VJTI)</a></strong>, Mumbai (2024–Present)<br>
-          B.Tech. in Computer Science</li>
-        <li><strong><a href="https://www.google.com/search?q=Government+Polytechnic+Nagpur">Government Polytechnic, Nagpur</a></strong> (2021–2024)<br>
-          Diploma in Information Technology — 95.45% (State Merit Rank 170)</li>
-      </ul>
-    </section>
-
-    <section class="section" id="coursework">
-      <h2>Relevant Coursework</h2>
-      <ul>
-        <li>Data Structures</li>
-        <li>DBMS</li>
-        <li>Operating Systems</li>
-        <li>Software Engineering</li>
-        <li>Computer Networks</li>
-        <li>Artificial Intelligence</li>
-      </ul>
-    </section>
-
-    <section class="section" id="experience">
-      <h2>Experience / Internships</h2>
-      <ul>
-        <li><strong>RB Tech</strong> — Full Stack Web Development Intern (Jan 2024 – Apr 2024, Remote)<br>
-          Worked with HTML, CSS, JavaScript, Bootstrap, and PHP to build responsive web apps. Integrated UI with backend servers and databases.</li>
-      </ul>
-    </section>
-
-    <section class="section" id="projects">
-      <h2>Projects</h2>
-      <ul>
-        <li><strong>Smart Parking App</strong> — Flutter, Dart, Firebase (2024)<br>A cross‑platform mobile application designed to provide real‑time availability of parking slots. Implemented secure Firebase authentication and synchronized data pipelines for accurate user‑specific updates.</li>
-        <li><strong>Structured Academic Communication Portal</strong> — HTML, CSS, JavaScript (2025)<br>A web‑based system engineered to declutter student–faculty communication by organizing announcements into categorized, thread‑based channels. Proposed machine‑learning‑driven auto‑sorting for scalable ERP integration.</li>
-        <li><strong>Crowd Density Estimation in Low‑Resolution Surveillance</strong> — Image Processing, CNN + Heuristics <em>(Ongoing)</em><br>Developing a hybrid vision pipeline that unifies convolutional neural networks with heuristic gradient‑based estimators for robust crowd analysis in low‑resolution CCTV feeds. The system is being optimized for real‑time web deployment.</li>
-      </ul>
-    </section>
-
-    <section class="section" id="skills">
-      <h2>Technical Skills</h2>
-      <ul>
-        <li><strong>Languages:</strong> Python, C++, Dart, HTML/CSS, SQL</li>
-        <li><strong>Tools/Frameworks:</strong> Flutter, Firebase, GitHub, Linux, VS Code, Android Studio</li>
-      </ul>
-    </section>
-
-    <section class="section" id="leadership">
-      <h2>Leadership / Extracurricular</h2>
-      <ul>
-        <li>DLA (Debate & Literary Arts Society) — Department Head (2024–Present)</li>
-        <li>Technovanza — PR Executive (2024–Present)</li>
-        <li>ISTE — Organizer (2021–2022)</li>
-        <li>GPTL — Senior Executive (2022–2023)</li>
-      </ul>
-    </section>
-
-    <section class="section" id="achievements">
-      <h2>Achievements</h2>
-      <ul>
-        <li>State-Level Paper Presenter — Blockchain & ML</li>
-        <li>Debate Winner — WCL, Nagpur</li>
-      </ul>
-    </section>
-
-    <section class="section" id="cartography">
-      <h2>Timeline</h2>
-      <div style="border-left:3px solid #a2a9b1;padding-left:15px;">
-        <p><strong>2021–2024</strong> — Diploma in IT (Nagpur)</p>
-        <p><strong>2024–Present</strong> — B.Tech CSE at VJTI</p>
-        <p><strong>2024</strong> — Internship at RB Tech</p>
-        <p><strong>2018–2019</strong> — District Cricket Player (U-15)</p>
-      </div>
-    </section>
-
-    
-
-    <!-- Chatbot UI -->
-    <button class="chatbot-toggle" id="botToggle" aria-label="Open chatbot">Chat</button>
-    <div class="chatbot-panel" id="botPanel" role="dialog" aria-label="Aditya Chatbot">
-      <div class="chatbot-header">Aditya • Personal Chatbot</div>
-      <div class="chatbot-messages" id="botMessages">
-        <div class="msg"><b>Bot:</b> Hi — ask me about Aditya’s work, projects, or CV. I’ll keep it crisp.</div>
-      </div>
-      <div class="chatbot-input">
-        <textarea id="botInput" rows="2" placeholder="Type a message…"></textarea>
-        <button id="botSend">Send</button>
-      </div>
+      <aside class="infobox" aria-label="Profile">
+        <div class="ib-title">Aditya Kulkarni</div>
+        <figure>
+          <img src="Aditya_portfolio.jpg" alt="Portrait of Aditya Kulkarni" />
+          <figcaption>Kulkarni in 2025</figcaption>
+        </figure>
+        <dl>
+          <dt>Based in</dt><dd>Mumbai, India</dd>
+          <dt>Education</dt><dd>VJTI — B.Tech CS (2024–)<br>GP Nagpur — Diploma IT</dd>
+          <dt>Fields</dt><dd>Applied ML · Security · Full-stack</dd>
+          <dt>Known for</dt><dd><a href="#p-jal">Jal Shakti</a> (SIH 2025)<br><a href="#p-cryptoshift">CryptoShift</a> (IEEE YESIST12)</dd>
+          <div class="ib-head">Links</div>
+          <dt>GitHub</dt><dd><a href="https://github.com/aditya06k" target="_blank" rel="noopener">aditya06k</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/aditya-kulkarni-32219135a/" target="_blank" rel="noopener">Profile</a></dd>
+          <dt>Email</dt><dd><a href="mailto:abkulkarni_b23@ce.vjti.ac.in">abkulkarni_b23<wbr>@ce.vjti.ac.in</a></dd>
+        </dl>
+      </aside>
     </div>
 
+    <!-- ================= Cartography ================= -->
+    <section id="cartography">
+      <h2><span class="num">01</span>Cartography</h2>
+      <div class="plate rv" id="plate">
+        <div class="plate-in">
+          <div class="map-wrap">
+            <svg id="map" viewBox="0 0 560 630" role="img" aria-label="Constellation map of milestones across India, from Vidarbha and Nagpur to Mumbai"></svg>
+            <svg class="compass" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="17" fill="none" stroke="#d6b46a" stroke-width=".7"/>
+              <path d="M22 4 L25 22 L22 40 L19 22 Z" fill="#d6b46a" opacity=".8"/>
+              <text x="22" y="3" text-anchor="middle" fill="#d6b46a" font-family="JetBrains Mono" font-size="6">N</text>
+            </svg>
+          </div>
+          <div class="legend">
+            <div class="plate-kicker">Plate I</div>
+            <h3 class="plate-title">A constellation of a journey</h3>
+            <p class="plate-sub">Each star is a milestone. Hover or tap a star to read it; the lines trace the path in order.</p>
+            <ol class="stops" id="stops"></ol>
+            <div class="plate-foot">
+              <button class="playbtn" id="playBtn" type="button">
+                <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0 L10 5 L1 10Z" fill="currentColor"/></svg>
+                <span>Trace the route</span>
+              </button>
+              <small>Nagpur → Mumbai → Chandigarh</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="plate-caption">Plate I. Milestones plotted on an equirectangular dot projection of India. Not to scale. Stars are a little brighter than in real life.</p>
+    </section>
+
+    <!-- ================= Projects ================= -->
+    <section id="projects">
+      <h2><span class="num">02</span>Projects</h2>
+      <p class="muted">Everything public on <a href="https://github.com/aditya06k" target="_blank" rel="noopener">GitHub</a>, newest first. New repositories appear here automatically.</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="ml">AI / ML</button>
+        <button class="chip" data-f="sec">Security</button>
+        <button class="chip" data-f="fin">Finance</button>
+        <button class="chip" data-f="web">Full-stack</button>
+      </div>
+
+      <div class="projects" id="projectGrid">
+        <article class="card feature rv" id="p-jal" data-repo="Jal-Shakti" data-tags="ml web">
+          <span class="badge">SIH 2025 · Grand Finalist</span>
+          <div class="meta"><span class="lang"><i style="background:#e3c34b"></i>JavaScript · Python</span><span>2025</span><span>Team lead · 6 members</span></div>
+          <h3>Jal Shakti <small>— intelligent groundwater management</small></h3>
+          <p>A full-stack platform that forecasts groundwater levels three to four months ahead from 150+ monitoring stations across several states. It computes safe extraction limits by region and gives role-specific guidance to farmers, town planners and researchers, through interactive maps and an AI chat assistant.</p>
+          <div class="tags"><span>FastAPI</span><span>scikit-learn</span><span>Forecasting</span><span>Maps</span><span>LLM assistant</span></div>
+          <div class="links"><a href="https://jalshaktisih.vercel.app" target="_blank" rel="noopener">Live site ↗</a><a href="https://github.com/aditya06k/Jal-Shakti" target="_blank" rel="noopener">Source</a></div>
+        </article>
+
+        <article class="card feature rv" id="p-cryptoshift" data-tags="sec fin">
+          <span class="badge">IEEE YESIST12 · 1st Runner-Up</span>
+          <div class="meta"><span>2026</span><span>IEngage Track</span><span>Chandigarh</span></div>
+          <h3>CryptoShift <small>— quantum-safe migration for financial systems</small></h3>
+          <p>A framework for moving banks and payment systems off RSA and ECC before quantum computers can break them, closing the “harvest now, decrypt later” window. A six-layer hybrid architecture pairs classical cryptography with the NIST post-quantum standards FIPS 203, 204 and 205.</p>
+          <div class="tags"><span>Post-quantum</span><span>ML-KEM · ML-DSA · SLH-DSA</span><span>Hybrid crypto</span><span>FinTech</span></div>
+        </article>
+
+        <article class="card rv" data-repo="GramSuraksha-AI" data-tags="ml web fin">
+          <div class="meta"><span class="lang"><i style="background:#e3c34b"></i>JavaScript · Python</span><span>2026</span></div>
+          <h3>GramSuraksha AI</h3>
+          <p>A rural insurance assistant for India. It helps users explore government schemes and policy details with chat and voice assistance. The app degrades gracefully when no AI key is configured.</p>
+          <div class="tags"><span>React</span><span>FastAPI</span><span>Voice</span><span>Docker</span></div>
+          <div class="links"><a href="https://github.com/aditya06k/GramSuraksha-AI" target="_blank" rel="noopener">Source</a></div>
+        </article>
+
+        <article class="card rv" data-repo="Agentic-Invoice-Anomaly-Detector" data-tags="ml fin">
+          <div class="meta"><span class="lang"><i style="background:#3572a5"></i>Python</span><span>2026</span></div>
+          <h3>InvoSense <small>— agentic invoice anomaly detector</small></h3>
+          <p>A deterministic rule engine flags duplicate IDs, missing POs, price deviations, odd payment terms and round-number totals. An LLM then assigns each invoice a High, Medium or Low risk score with reasoning and a recommended action.</p>
+          <div class="tags"><span>Agentic AI</span><span>FastAPI</span><span>Streamlit</span><span>Groq</span></div>
+          <div class="links"><a href="https://github.com/aditya06k/Agentic-Invoice-Anomaly-Detector" target="_blank" rel="noopener">Source</a></div>
+        </article>
+
+        <article class="card rv" data-repo="CBOM-Cyber-security" data-tags="sec ml">
+          <div class="meta"><span class="lang"><i style="background:#3572a5"></i>Python · React</span><span>2026</span></div>
+          <h3>CBOM Scanner <small>— cryptographic bill of materials</small></h3>
+          <p>Scans a codebase for cryptographic primitives and classifies each one as quantum-vulnerable, classically weak or quantum-safe. Each finding gets a risk score, and an ML classifier with LLM enrichment explains it in plain language.</p>
+          <div class="tags"><span>Post-quantum</span><span>FastAPI</span><span>React</span><span>Recharts</span></div>
+          <div class="links"><a href="https://github.com/aditya06k/CBOM-Cyber-security" target="_blank" rel="noopener">Source</a></div>
+        </article>
+
+        <article class="card rv" data-repo="hybrid-tls-sim" data-tags="sec">
+          <div class="meta"><span class="lang"><i style="background:#e3c34b"></i>JavaScript</span><span>2026</span></div>
+          <h3>Hybrid PQ-TLS 1.3 Simulator</h3>
+          <p>An interactive, step-by-step walkthrough of a hybrid TLS 1.3 handshake that pairs X25519 with ML-KEM-768 against “store now, decrypt later” attacks.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+          <div class="tags"><span>ML-KEM-768</span><span>X25519</span><span>Visualization</span></div>
+          <div class="links"><a href="https://aditya06k.github.io/hybrid-tls-sim/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/aditya06k/hybrid-tls-sim" target="_blank" rel="noopener">Source</a></div>
+        </article>
+
+        <article class="card rv" data-repo="supplier-invoice-mis" data-tags="web fin">
+          <div class="meta"><span class="lang"><i style="background:#e3c34b"></i>JavaScript</span><span>2026</span></div>
+          <h3>InvoiceOS <small>— supplier invoice MIS</small></h3>
+          <p>A role-based management information system for the full invoice lifecycle: suppliers submit, managers approve or reject, and auditors inspect the trail, all synced in real time.</p>
+          <div class="tags"><span>Firebase Auth</span><span>Firestore</span><span>RBAC</span></div>
+          <div class="links"><a href="https://aditya06k.github.io/supplier-invoice-mis/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/aditya06k/supplier-invoice-mis" target="_blank" rel="noopener">Source</a></div>
+        </article>
+
+        <article class="card rv" data-repo="crowd-density-estimation" data-tags="ml">
+          <div class="meta"><span class="lang"><i style="background:#3572a5"></i>Python</span><span>2025</span></div>
+          <h3>Crowd Density Estimation</h3>
+          <p>Counts crowds in low-resolution CCTV footage. It benchmarks CSRNet, MCNN, SANet and Self-ONN models on ShanghaiTech and renders the results as heatmaps through a REST API.</p>
+          <div class="tags"><span>PyTorch</span><span>OpenCV</span><span>CNN</span><span>Self-ONN</span></div>
+          <div class="links"><a href="https://github.com/aditya06k/crowd-density-estimation" target="_blank" rel="noopener">Source</a></div>
+        </article>
+      </div>
+
+      <details class="earlier">
+        <summary>Earlier work (2024–25)</summary>
+        <ul class="entries">
+          <li class="entry"><span class="when">2024</span><div><b>Smart Parking App</b> — Flutter, Dart, Firebase. A cross-platform app showing real-time parking slot availability, with secure auth and per-user sync.</div></li>
+          <li class="entry"><span class="when">2025</span><div><b>Structured Academic Communication Portal</b> — HTML, CSS, JS. Thread-based, categorized student–faculty channels, with proposed ML auto-sorting for ERP integration.</div></li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ================= Achievements ================= -->
+    <section id="achievements">
+      <h2><span class="num">03</span>Achievements</h2>
+      <ul class="honours">
+        <li class="honour rv"><span class="glyph">✦</span><div><b>1st Runner-Up, IEEE YESIST12 — IEngage Track</b>, Chandigarh — for <a href="#p-cryptoshift">CryptoShift</a>, a quantum-safe migration framework for financial systems built on NIST FIPS 203/204/205.</div><span class="yr">2026</span></li>
+        <li class="honour rv"><span class="glyph">✦</span><div><b>Grand Finalist, Smart India Hackathon 2025</b> (Software Edition) — team leader of CodeRangers VJTI on problem statement SIH25068 from the Ministry of Jal Shakti, building <a href="#p-jal">Jal Shakti</a>.<sup class="ref"><a href="#ref-1">[1]</a></sup></div><span class="yr">2025</span></li>
+        <li class="honour rv"><span class="glyph">✦</span><div><b>State Merit Rank 170</b> — Diploma in Information Technology, Government Polytechnic Nagpur, 95.45%.</div><span class="yr">2024</span></li>
+        <li class="honour rv"><span class="glyph">✦</span><div><b>State-level paper presenter</b> — research on Blockchain and Machine Learning.</div><span class="yr">—</span></li>
+        <li class="honour rv"><span class="glyph">✦</span><div><b>Debate winner</b> — WCL, Nagpur.</div><span class="yr">—</span></li>
+        <li class="honour rv"><span class="glyph">✦</span><div><b>District cricket, Under-15</b> — represented the district for the 2018–19 season.</div><span class="yr">2018</span></li>
+      </ul>
+
+      <!-- Photo gallery. Add a <figure> per image:
+           <figure><img src="images/achievements/FILE.jpg" alt="..."><figcaption>...</figcaption></figure> -->
+      <blockquote class="pull rv">
+        “Leading the team taught me that vision alignment is not just what you read about but a real responsibility. Once clarity was shared, the team moved in sync without needing instructions.”
+        <cite>— on the SIH 2025 Grand Finale. “We didn’t win, but it’s a stepping stone, not a conclusion.”</cite>
+      </blockquote>
+
+      <div class="gallery" id="gallery">
+        <figure class="rv"><img src="images/achievements/IEEE.jpg" style="object-position:28% 50%" alt="Aditya holding a trophy and certificate in front of the IEEE YESIST12 backdrop" loading="lazy"><figcaption>1st Runner-Up, IEEE YESIST12 IEngage Track, Chandigarh, 2026.</figcaption></figure>
+        <figure class="rv"><img src="images/achievements/SIH-2025.jpg" alt="Aditya at the team desk during the Smart India Hackathon 2025 Grand Finale" loading="lazy"><figcaption>At the desk, SIH 2025 Grand Finale, Software Edition.</figcaption></figure>
+        <figure class="rv"><img src="images/achievements/SIH-2025_2.jpg" alt="Table card reading CodeRangers VJTI, PS ID SIH25068" loading="lazy"><figcaption>Team CodeRangers VJTI, problem statement SIH25068.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= Education ================= -->
+    <section id="education">
+      <h2><span class="num">04</span>Education</h2>
+      <ul class="entries">
+        <li class="entry rv"><span class="when">2024 – present</span><div><b>Veermata Jijabai Technological Institute (VJTI)</b>, Mumbai<br><span class="muted">B.Tech. in Computer Science. Coursework: Data Structures, DBMS, Operating Systems, Computer Networks, Software Engineering, Artificial Intelligence.</span></div></li>
+        <li class="entry rv"><span class="when">2021 – 2024</span><div><b>Government Polytechnic, Nagpur</b><br><span class="muted">Diploma in Information Technology — 95.45%, State Merit Rank 170.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- ================= Experience ================= -->
+    <section id="experience">
+      <h2><span class="num">05</span>Experience</h2>
+      <ul class="entries">
+        <li class="entry rv"><span class="when">Jan – Apr 2024</span><div><b>RB Tech</b> — Full Stack Web Development Intern <span class="muted">(Remote)</span><br><span class="muted">Built responsive web apps with HTML, CSS, JavaScript, Bootstrap and PHP, and connected their UIs to backend servers and databases.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- ================= Skills ================= -->
+    <section id="skills">
+      <h2><span class="num">06</span>Skills</h2>
+      <dl class="skills rv">
+        <dt>Languages</dt><dd>Python, JavaScript, C++, Dart, SQL, HTML/CSS</dd>
+        <dt>AI / ML</dt><dd>PyTorch, scikit-learn, OpenCV, LLM pipelines (Groq), agentic workflows</dd>
+        <dt>Backend</dt><dd>FastAPI, Firebase (Auth, Firestore), PHP, REST APIs</dd>
+        <dt>Frontend</dt><dd>React, Vite, Tailwind, Streamlit, Flutter</dd>
+        <dt>Security</dt><dd>Post-quantum cryptography (ML-KEM), TLS 1.3, CBOM analysis</dd>
+        <dt>Tooling</dt><dd>Git, Docker, Linux, Vercel, GitHub Pages</dd>
+      </dl>
+    </section>
+
+    <!-- ================= Leadership ================= -->
+    <section id="leadership">
+      <h2><span class="num">07</span>Leadership</h2>
+      <ul class="entries">
+        <li class="entry rv"><span class="when">2024 – present</span><div><b>DLA</b> (Debate &amp; Literary Arts Society) — Department Head</div></li>
+        <li class="entry rv"><span class="when">2024 – present</span><div><b>Technovanza</b> — PR Executive</div></li>
+        <li class="entry rv"><span class="when">2022 – 2023</span><div><b>GPTL</b> — Senior Executive</div></li>
+        <li class="entry rv"><span class="when">2021 – 2022</span><div><b>ISTE</b> — Organizer</div></li>
+      </ul>
+    </section>
+
+    <!-- ================= References ================= -->
+    <section id="references">
+      <h2><span class="num">08</span>References</h2>
+      <ol class="refs">
+        <li id="ref-1"><a href="https://github.com/aditya06k/Jal-Shakti" target="_blank" rel="noopener">“Jal Shakti — Smart India Hackathon 2025 Grand Finalist”</a>. GitHub. Retrieved 2026.</li>
+        <li id="ref-2"><a href="https://cic.iacr.org/p/1/2/6" target="_blank" rel="noopener">“SoK: Post-Quantum TLS Handshake”</a>. IACR Communications in Cryptology. The simulator is built on this paper.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <span>Text is available under the Aditya Kulkarni License; additional terms may apply.</span>
+      <a href="mailto:abkulkarni_b23@ce.vjti.ac.in">Contact</a>
+      <a href="https://github.com/aditya06k" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
   </main>
 
+  <div class="pop" id="pop" role="tooltip"></div>
+  <div class="lightbox" id="lightbox"><div><img alt="" /><p></p></div></div>
+
+  <!-- Talk page (chat) -->
+  <button class="talk-fab" id="talkFab" aria-label="Open chat">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Talk
+  </button>
+  <div class="talk" id="talk" role="dialog" aria-label="Chat with Aditya">
+    <header><div><b>Talk: Aditya Kulkarni</b><small>Ask about projects, skills or how to reach me.</small></div>
+      <button class="iconbtn" id="talkClose" aria-label="Close chat">✕</button></header>
+    <div class="msgs" id="msgs"></div>
+    <div class="sugg" id="sugg">
+      <button class="chip" type="button">What's Jal Shakti?</button>
+      <button class="chip" type="button">Security work?</button>
+      <button class="chip" type="button">How to reach you?</button>
+    </div>
+    <form id="talkForm">
+      <textarea id="talkInput" rows="2" placeholder="Type a message…" aria-label="Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
   </div>
 
-  
-
-  <!-- ===== Robust loader with graceful fallback (fixes: external script blocked) ===== -->
-  <script>
+<script>
+/* ============ Theme ============ */
 (function(){
-  const panel = document.getElementById('botPanel');
-  const toggle = document.getElementById('botToggle');
-  const input = document.getElementById('botInput');
-  const sendBtn = document.getElementById('botSend');
-  const messages = document.getElementById('botMessages');
+  const root=document.documentElement, btn=document.getElementById('themeBtn');
+  try{ const s=localStorage.getItem('theme'); if(s) root.dataset.theme=s; }catch(e){}
+  btn.addEventListener('click',()=>{
+    const dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    btn.style.transform='rotate(180deg)'; setTimeout(()=>btn.style.transform='',300);
+    try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
+  });
+  document.getElementById('edited').textContent =
+    new Date(document.lastModified).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+})();
 
-  function addMsg(who, text){
-    const div = document.createElement('div');
-    div.className = 'msg';
-    div.innerHTML = '<b>' + who + ':</b> ' + text;
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
+/* ============ Progress, active nav, reveal ============ */
+(function(){
+  const bar=document.getElementById('progress');
+  const links=[...document.querySelectorAll('.topnav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll',()=>{
+    const h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    let cur=-1; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<120) cur=i; });
+    links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  },{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+
+/* ============ Footnote + citation popovers ============ */
+(function(){
+  const pop=document.getElementById('pop'); let hideT;
+  function show(a,html){
+    clearTimeout(hideT); pop.innerHTML=html; pop.classList.add('show');
+    const r=a.getBoundingClientRect(), w=Math.min(320,innerWidth-32);
+    pop.style.left=Math.max(16,Math.min(r.left+scrollX-20,innerWidth-w-16))+'px';
+    pop.style.top=(r.bottom+scrollY+8)+'px';
   }
+  function hide(){ hideT=setTimeout(()=>pop.classList.remove('show'),120); }
+  document.querySelectorAll('sup.ref a').forEach(a=>{
+    const li=document.querySelector(a.getAttribute('href'));
+    const html=()=>'<b>'+a.textContent+'</b> '+li.innerHTML;
+    a.addEventListener('mouseenter',()=>show(a,html())); a.addEventListener('focus',()=>show(a,html()));
+    a.addEventListener('mouseleave',hide); a.addEventListener('blur',hide);
+  });
+  document.querySelectorAll('[data-tip]').forEach(a=>{
+    a.addEventListener('mouseenter',()=>show(a,a.dataset.tip)); a.addEventListener('mouseleave',hide);
+    a.addEventListener('click',e=>{e.preventDefault(); show(a,a.dataset.tip); setTimeout(hide,2200);});
+  });
+  pop.addEventListener('mouseenter',()=>clearTimeout(hideT)); pop.addEventListener('mouseleave',hide);
+})();
 
-  // Fallback bot (Aditya's voice)
-  const fallbackBot = (q) => {
-    const t = q.toLowerCase();
+/* ============ Cartography: constellation map ============ */
+(function(){
+  const svg=document.getElementById('map'), NS='http://www.w3.org/2000/svg';
+  const K=19.5, CL=Math.cos(22*Math.PI/180), LON0=67.6, LAT0=37.4;
+  const P=(lon,lat)=>[ (lon-LON0)*K*CL + 14, (LAT0-lat)*K + 8 ];
+  const el=(t,a,p)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); (p||svg).appendChild(e); return e; };
 
-    // Contact
-    if(t.includes('email') || t.includes('contact'))
-      return 'abkulkarni_b23@ce.vjti.ac.in — shoot me a mail if you need something.';
-    if(t.includes('linkedin'))
-      return 'linkedin.com/in/aditya-kulkarni-32219135a/ — feel free to connect.';
+  // Simplified outline of India (lon, lat) — stylized, not survey-accurate
+  const INDIA=[[74.4,37.0],[75.8,36.6],[77.8,35.5],[78.9,34.3],[78.7,32.6],[79.3,31.0],[80.3,30.4],[81.1,30.0],[80.1,28.8],[81.9,27.9],[83.3,27.3],[85.0,26.6],[86.5,26.6],[88.1,26.5],[88.2,27.9],[88.8,27.1],[89.8,26.7],[92.0,26.9],[91.7,27.8],[93.0,28.3],[94.5,29.2],[96.1,29.4],[97.3,28.2],[96.6,27.3],[95.2,26.6],[94.6,25.2],[94.2,23.9],[93.3,24.0],[93.1,22.7],[92.6,21.9],[92.1,23.6],[91.6,22.9],[91.2,23.7],[91.9,24.2],[92.3,24.9],[92.0,25.2],[89.8,25.3],[89.0,26.0],[88.1,25.8],[88.6,24.3],[88.9,22.0],[87.0,21.5],[86.5,20.0],[85.0,19.3],[84.0,18.2],[82.3,16.6],[81.0,15.8],[80.2,15.2],[80.2,13.5],[80.0,12.0],[79.8,10.3],[79.0,9.3],[78.2,8.9],[77.5,8.1],[76.6,8.9],[76.0,10.5],[75.8,11.3],[74.8,12.9],[74.1,14.8],[73.5,16.0],[73.0,17.5],[72.8,19.0],[72.8,21.2],[72.5,22.2],[72.3,21.0],[70.9,20.7],[69.0,22.3],[70.0,22.6],[68.4,23.5],[68.8,24.3],[71.1,24.4],[70.0,25.7],[69.5,27.0],[70.6,28.0],[72.0,29.0],[73.4,29.9],[74.5,31.0],[74.7,32.5],[74.0,33.5],[73.9,34.6]];
+  const poly=INDIA.map(([a,b])=>P(a,b));
+  const inside=(x,y)=>{ let c=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi]=poly[i],[xj,yj]=poly[j];
+    if(((yi>y)!==(yj>y)) && (x<(xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c; } return c; };
 
-    // Projects
-    if(t.includes('parking'))
-      return 'Smart Parking — built it in Flutter with Firebase. Real-time slots, auth, cross-platform. Solved a genuine problem.';
-    if(t.includes('communication') || t.includes('portal'))
-      return 'Structured Academic Portal — declutters student-faculty chaos. Thread-based, categorized. Pitched ML auto-sorting for scale.';
-    if(t.includes('crowd') || t.includes('cctv') || t.includes('density'))
-      return 'Crowd Density Estimation — ongoing. Hybrid CNN + heuristics for low-res surveillance. Making it web-ready.';
-    if(t.includes('project'))
-      return 'Three main ones: Smart Parking (Flutter), Academic Portal (web), and Crowd Density (CV + ML). Each solves something real.';
+  // graticule
+  for(let lat=10;lat<=35;lat+=5){ const [x1,y]=P(66,lat),[x2]=P(99,lat); el('line',{x1,y1:y,x2,y2:y,class:'grat'}); }
+  for(let lon=70;lon<=95;lon+=5){ const [x,y1]=P(lon,38),[,y2]=P(lon,5); el('line',{x1:x,y1,x2:x,y2,class:'grat'}); }
 
-    // Skills
-    if(t.includes('skill') || t.includes('tech') || t.includes('language'))
-      return 'Python, C++, Dart for logic. Flutter for mobile, Firebase for backend. Web stack — HTML/CSS/JS. Linux, GitHub, VS Code. I pick up what I need.';
+  // dot-matrix land
+  const g=el('g',{}), STEP=8.5; let d='';
+  for(let y=4;y<630;y+=STEP) for(let x=4;x<560;x+=STEP){ const ox=((y/STEP)|0)%2?STEP/2:0;
+    if(inside(x+ox,y)) d+=`M${(x+ox).toFixed(1)} ${y.toFixed(1)}m-1.15 0a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0`; }
+  el('path',{d,class:'land'},g);
 
-    // Education
-    if(t.includes('education') || t.includes('vjti') || t.includes('college'))
-      return 'VJTI Mumbai, B.Tech CSE (2024–present). Before that, Diploma IT from Government Polytechnic Nagpur — 95.45%, state rank 170.';
-    if(t.includes('diploma') || t.includes('nagpur'))
-      return 'Diploma IT from GPN, Nagpur. 95.45% — state rank 170. Strong foundation in fundamentals.';
+  // city labels
+  [['NAGPUR',79.09,21.15,14,34],['MUMBAI',72.84,19.02,-64,-12],['CHANDIGARH',76.78,30.73,-30,20]].forEach(([n,lo,la,dx,dy])=>{ const [x,y]=P(lo,la); const t=el('text',{x:x+dx,y:y+dy,class:'city'}); t.textContent=n; });
 
-    // Leadership
-    if(t.includes('leadership') || t.includes('extracurricular') || t.includes('society'))
-      return 'DLA Department Head, Technovanza PR Executive. Previously ISTE Organizer, GPTL Senior Executive. I organize, I speak, I lead.';
-    if(t.includes('debate') || t.includes('dla'))
-      return 'Head of DLA (Debate & Literary Arts). Won debates at WCL Nagpur. Words matter — I use them well.';
+  // milestones (chronological)
+  const M=[
+    {id:'cricket',lon:77.3,lat:20.6,yr:'2018',when:'2018 – 19',what:'District cricket, U-15',det:'Vidarbha. Taught focus, discipline and how to handle pressure.',lx:-34,ly:-10},
+    {id:'gpn',lon:79.09,lat:21.15,yr:'2021',when:'2021 – 24',what:'Diploma in IT — GP Nagpur',det:'95.45%, State Merit Rank 170.',lx:10,ly:18},
+    {id:'rb',lon:80.6,lat:23.0,yr:'2024',when:'Jan – Apr 2024',what:'Full-stack intern — RB Tech',det:'Remote. HTML, CSS, JS, Bootstrap, PHP.',lx:10,ly:-8},
+    {id:'vjti',lon:72.84,lat:19.02,yr:'2024',when:'2024 – present',what:'B.Tech CS — VJTI Mumbai',det:'Moved west, 700 km of rail later.',lx:-36,ly:4},
+    {id:'sih',lon:74.4,lat:17.7,yr:'2025',when:'2025',what:'SIH Grand Finalist — Jal Shakti',det:'Team lead, CodeRangers VJTI. Problem SIH25068, Ministry of Jal Shakti.',lx:10,ly:14},
+    {id:'ieee',lon:76.78,lat:30.73,yr:'2026',when:'2026',what:'1st Runner-Up — CryptoShift',det:'IEngage Track, Chandigarh. Quantum-safe migration for finance.',lx:10,ly:-8},
+    {id:'now',lon:71.2,lat:16.4,yr:'now',when:'Now →',what:'Building: PQ security & agentic finance',det:'CBOM scanner, PQ-TLS simulator, InvoSense, GramSuraksha.',lx:-30,ly:16,now:true},
+  ].map(m=>({...m,xy:P(m.lon,m.lat)}));
 
-    // Experience
-    if(t.includes('internship') || t.includes('experience') || t.includes('rb tech'))
-      return 'Interned at RB Tech — full-stack web dev. HTML/CSS/JS, Bootstrap, PHP. Built responsive apps, integrated backends. Remote, 4 months.';
+  // constellation edges
+  const edges=el('g',{});
+  const path=M.map((m,i)=>(i?'L':'M')+m.xy[0].toFixed(1)+' '+m.xy[1].toFixed(1)).join(' ');
+  el('path',{d:path,class:'edge'},edges);
+  const draw=el('path',{d:path,class:'edge-draw'},edges);
+  const len=draw.getTotalLength(); draw.style.strokeDasharray=len; draw.style.strokeDashoffset=len;
 
-    // Personal
-    if(t.includes('cricket'))
-      return 'Played district cricket U-15 for Vidarbha (2018–2019). Taught me focus, discipline, pressure handling.';
-    if(t.includes('who are you') || t.includes('about you') || t.includes('tell me about'))
-      return 'CS undergrad at VJTI. I build things — apps, portals, CV systems. I lead teams. I solve problems. Growth-driven, ambitious, analytical.';
+  // stars + legend
+  const list=document.getElementById('stops'); const starEls=[], rows=[];
+  M.forEach((m,i)=>{
+    const s=el('g',{class:'star'+(m.now?' now':''),tabindex:0,role:'button','aria-label':m.when+': '+m.what,transform:`translate(${m.xy[0]} ${m.xy[1]})`});
+    el('circle',{r:11,class:'halo'},s);
+    if(m.now) el('circle',{r:6,class:'pulse','stroke-width':1},s);
+    const c=el('circle',{r:3.4,class:'core tw'},s); c.style.animationDelay=(i*.53)+'s';
+    const t=el('text',{x:m.lx,y:m.ly,class:'yr'},s); t.textContent=m.yr;
+    starEls.push(s);
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="when">${m.when}</span><span class="what">${m.what}</span><span class="det">${m.det}</span>`;
+    list.appendChild(li); rows.push(li);
+    const on=()=>select(i);
+    s.addEventListener('mouseenter',on); s.addEventListener('focus',on); s.addEventListener('click',on);
+    li.addEventListener('mouseenter',on); li.addEventListener('click',on);
+  });
+  function select(i){
+    starEls.forEach((s,j)=>{ s.classList.toggle('on',j===i); s.querySelector('.halo').setAttribute('r',j===i?17:11); });
+    rows.forEach((r,j)=>r.classList.toggle('on',j===i));
+  }
+  select(M.length-1);
 
-    // Goals/Future
-    if(t.includes('goal') || t.includes('future') || t.includes('plan'))
-      return 'Bridge tech, business, and management in global finance. Build systems that scale. Lead teams. Make an impact.';
+  // draw-in when visible
+  const plate=document.getElementById('plate');
+  function trace(ms){ draw.style.transition='none'; draw.style.strokeDashoffset=len; draw.getBoundingClientRect();
+    draw.style.transition=`stroke-dashoffset ${ms}ms cubic-bezier(.6,.1,.3,1)`; draw.style.strokeDashoffset=0; }
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ trace(2400); o.disconnect(); } },{threshold:.35}).observe(plate);
 
-    // Achievements
-    if(t.includes('achievement') || t.includes('award'))
-      return 'State-level paper presenter (Blockchain & ML). Debate winner at WCL. State rank 170 in diploma. I compete, I win.';
+  // "Trace the route": step through milestones
+  let playing=null;
+  document.getElementById('playBtn').addEventListener('click',()=>{
+    clearInterval(playing); let i=0; trace(M.length*900); select(0);
+    playing=setInterval(()=>{ i++; if(i>=M.length){ clearInterval(playing); return; } select(i); },900);
+  });
 
-    // CV/Resume
-    if(t.includes('cv') || t.includes('resume'))
-      return 'CS student at VJTI. Built Smart Parking (Flutter), Academic Portal (web), Crowd Density system (CV). Python, C++, Dart, web dev. DLA Head, Technovanza PR. State rank 170 in diploma. Email me for full details.';
+  // soft glow follows cursor
+  plate.addEventListener('pointermove',e=>{ const r=plate.getBoundingClientRect();
+    plate.style.setProperty('--mx',(e.clientX-r.left)+'px'); plate.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+})();
 
-    // Default
-    return 'Ask me about projects, skills, education, or how to reach me. I keep it direct.';
+/* ============ Projects: filters + auto-append new GitHub repos ============ */
+(function(){
+  const grid=document.getElementById('projectGrid');
+  const chips=[...document.querySelectorAll('.filters .chip')];
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.toggle('on',x===c));
+    const f=c.dataset.f;
+    grid.querySelectorAll('.card').forEach(card=>card.classList.toggle('hide', f!=='all' && !(card.dataset.tags||'').split(' ').includes(f)));
+  }));
+
+  const known=new Set([...grid.querySelectorAll('[data-repo]')].map(c=>c.dataset.repo.toLowerCase()));
+  const skip=/portfolio/i, colors={Python:'#3572a5',JavaScript:'#e3c34b',TypeScript:'#3178c6',HTML:'#e34c26','C++':'#f34b7d',Dart:'#00b4ab'};
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  fetch('https://api.github.com/users/aditya06k/repos?per_page=100&sort=pushed')
+    .then(r=>r.ok?r.json():[]).then(repos=>{
+      repos.filter(r=>!r.fork && !skip.test(r.name) && !known.has(r.name.toLowerCase())).forEach(r=>{
+        const a=document.createElement('article'); a.className='card rv in'; a.dataset.tags='';
+        a.innerHTML=`<div class="meta"><span class="lang"><i style="background:${colors[r.language]||'#999'}"></i>${esc(r.language||'Code')}</span><span>${new Date(r.pushed_at).getFullYear()}</span><span>new</span></div>
+          <h3>${esc(r.name.replace(/[-_]/g,' '))}</h3><p>${esc(r.description||'Fresh off the press. Details coming soon.')}</p>
+          <div class="links">${r.homepage?`<a href="${esc(/^https?:/.test(r.homepage)?r.homepage:'https://'+r.homepage)}" target="_blank" rel="noopener">Live ↗</a>`:''}<a href="${esc(r.html_url)}" target="_blank" rel="noopener">Source</a></div>`;
+        grid.appendChild(a);
+      });
+    }).catch(()=>{});
+})();
+
+/* ============ Gallery lightbox ============ */
+(function(){
+  const lb=document.getElementById('lightbox'), img=lb.querySelector('img'), cap=lb.querySelector('p');
+  document.getElementById('gallery').addEventListener('click',e=>{
+    const f=e.target.closest('figure'); if(!f) return;
+    const i=f.querySelector('img'); img.src=i.src; img.alt=i.alt; cap.textContent=f.querySelector('figcaption')?.textContent||''; lb.classList.add('open');
+  });
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('open'); });
+})();
+
+/* ============ Talk (chat) ============ */
+(function(){
+  const talk=document.getElementById('talk'), msgs=document.getElementById('msgs'), form=document.getElementById('talkForm'), input=document.getElementById('talkInput');
+  const history=[];
+  const toggle=open=>{ talk.classList.toggle('open',open ?? !talk.classList.contains('open')); if(talk.classList.contains('open')) input.focus(); };
+  document.getElementById('talkFab').onclick=()=>toggle();
+  document.getElementById('talkTab').onclick=()=>toggle(true);
+  document.getElementById('talkClose').onclick=()=>toggle(false);
+
+  function add(who,text,me){
+    const d=document.createElement('div'); d.className='msg'+(me?' me':'');
+    const w=document.createElement('span'); w.className='who'; w.textContent=who;
+    const b=document.createElement('span'); b.className='bubble'; b.textContent=text;
+    d.append(w,b); msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; return b;
+  }
+  add('Aditya','Hi! Ask me about my projects, the hackathon, or how to reach me. I keep it short.');
+
+  const fallback=q=>{ const t=q.toLowerCase(), has=(...k)=>k.some(x=>t.includes(x));
+    if(has('email','contact','reach','hire')) return 'abkulkarni_b23@ce.vjti.ac.in, or LinkedIn: linkedin.com/in/aditya-kulkarni-32219135a';
+    if(has('ieee','yesist','cryptoshift','runner')) return 'CryptoShift took 1st Runner-Up at IEEE YESIST12 (IEngage Track, Chandigarh). It is a quantum-safe migration framework for financial systems: a 6-layer hybrid of classical crypto and NIST FIPS 203/204/205.';
+    if(has('jal','sih','hackathon','groundwater')) return 'Jal Shakti: I led a team of six to the Smart India Hackathon 2025 Grand Finale. It forecasts groundwater 3–4 months ahead across 150+ stations. Live at jalshaktisih.vercel.app';
+    if(has('security','quantum','tls','crypto','cbom')) return 'Post-quantum is my thing: CryptoShift (IEEE YESIST12 1st Runner-Up), a hybrid post-quantum TLS 1.3 simulator (X25519 + ML-KEM-768) and a CBOM scanner that flags quantum-vulnerable crypto in codebases.';
+    if(has('invoice','finance','fintech','anomaly')) return 'Finance-side: InvoSense (rules + LLM invoice fraud detection) and InvoiceOS (role-based invoice verification on Firebase).';
+    if(has('insurance','gram')) return 'GramSuraksha AI is a rural insurance assistant with chat and voice. React plus FastAPI, Dockerized.';
+    if(has('crowd','cctv','density')) return 'Crowd density estimation on low-res CCTV: CSRNet, MCNN, SANet and Self-ONN benchmarked, with heatmap output.';
+    if(has('project','build','work')) return 'Highlights: Jal Shakti (SIH finalist), CryptoShift (IEEE YESIST12 runner-up), PQ-TLS simulator, CBOM scanner, InvoSense, InvoiceOS, GramSuraksha, crowd density. All on github.com/aditya06k';
+    if(has('skill','stack','tech','language')) return 'Python, JS, C++. FastAPI, React, Firebase, PyTorch, scikit-learn, LLM pipelines. Learning whatever the problem needs.';
+    if(has('education','vjti','college','diploma')) return 'B.Tech CS at VJTI Mumbai (2024–). Before that, Diploma IT from GP Nagpur: 95.45%, state rank 170.';
+    if(has('cricket')) return 'District U-15 cricket, 2018–19. Still the best training in handling pressure.';
+    if(has('debate','dla','lead')) return 'Department Head at DLA (debate and literary arts), PR at Technovanza. Won a debate at WCL Nagpur.';
+    return 'Try asking about projects, the hackathon, security work, or how to contact me.';
   };
 
-  async function ask() {
-  const text = input.value.trim();
-  if (!text) return;
-
-  addMsg("You", text);
-  input.value = "";
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        messages: [
-          { role: "system", content: "You are Aditya, sharp, confident, minimal." },
-          { role: "user", content: text }
-        ]
-      })
-    });
-
-    const data = await response.json();
-
-    if (data.reply) {
-      addMsg("Bot", data.reply);
-    } else {
-      addMsg("Bot", "Server issue. Using backup responses.");
-      addMsg("Bot", fallbackBot(text));
-    }
-
-  } catch (err) {
-    console.log(err);
-    addMsg("Bot", "Network issue. Using backup.");
-    addMsg("Bot", fallbackBot(text));
+  async function ask(text){
+    text=text.trim(); if(!text) return;
+    add('You',text,true); input.value=''; history.push({role:'user',content:text});
+    const b=add('Aditya',''); b.classList.add('typing');
+    let reply;
+    try{
+      const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-8)})});
+      const d=await r.json(); reply=d.reply;
+    }catch(e){}
+    reply=reply||fallback(text);
+    b.classList.remove('typing'); b.textContent=reply; history.push({role:'assistant',content:reply});
+    msgs.scrollTop=msgs.scrollHeight;
   }
-}
-
-
-  // UI Event Listeners
-  toggle.addEventListener('click', () => {
-    const isHidden = getComputedStyle(panel).display === 'none';
-    panel.style.display = isHidden ? 'flex' : 'none';
-  });
-
-  sendBtn.addEventListener('click', ask);
-
-  input.addEventListener('keydown', e => {
-    if(e.key === 'Enter' && !e.shiftKey){
-      e.preventDefault();
-      ask();
-    }
-  });
+  form.addEventListener('submit',e=>{e.preventDefault(); ask(input.value);});
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); ask(input.value);} });
+  document.getElementById('sugg').addEventListener('click',e=>{ if(e.target.matches('.chip')) ask(e.target.textContent); });
 })();
 </script>
 </body>
