@@ -156,7 +156,7 @@
     .stops .det{display:block;font-size:13.5px;color:rgba(233,225,207,.6);max-height:0;overflow:hidden;transition:max-height .35s}
     .stops li.on .det{max-height:60px}
     .plate-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:12px}
-    .playbtn{font:500 12px var(--mono);letter-spacing:.08em;color:var(--plate-gold);background:transparent;border:1px solid rgba(214,180,106,.45);
+    .playbtn{white-space:nowrap;flex:none;font:500 12px var(--mono);letter-spacing:.08em;color:var(--plate-gold);background:transparent;border:1px solid rgba(214,180,106,.45);
       padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:.2s}
     .playbtn:hover{background:rgba(214,180,106,.1)}
     .plate-foot small{font:400 11px var(--mono);color:rgba(233,225,207,.4)}
@@ -310,13 +310,13 @@
 
     <h1>Aditya Kulkarni</h1>
     <p class="from">From the free portfolio, last edited <span id="edited">recently</span></p>
-    <p class="hatnote">This article is about the software engineer. For the U-15 district cricketer, see <a href="#cartography">§ Cartography</a>.</p>
 
     <div class="grid">
       <article>
         <section class="lead">
-          <p><b>Aditya Kulkarni</b> is an Indian computer science undergraduate at the <a href="https://vjti.ac.in" target="_blank" rel="noopener">Veermata Jijabai Technological Institute</a> (VJTI), Mumbai. His work spans applied machine learning, post-quantum security and full-stack systems for finance and the public sector. He is best known as team lead of <a href="#p-jal">Jal Shakti</a>, a groundwater forecasting platform that reached the Grand Finale of the Smart India Hackathon 2025,<sup class="ref"><a href="#ref-1">[1]</a></sup> and for <a href="#p-cryptoshift">CryptoShift</a>, a quantum-safe migration framework for financial systems that placed 1st Runner-Up at IEEE YESIST12.</p>
-          <p>Before VJTI he completed a Diploma in Information Technology at Government Polytechnic, Nagpur, with 95.45% and a State Merit Rank of 170. He has described his aim as bridging technology, business and management in global finance, and he reportedly writes code that compiles on the first try.<span class="cn">[<a href="#" data-tip="Source: trust me. Peer review pending.">citation needed</a>]</span></p>
+          <p>Hi, I'm Aditya, a computer science undergrad at <a href="https://vjti.ac.in" target="_blank" rel="noopener">VJTI</a>, Mumbai. I mostly work on applied machine learning, post-quantum security and full-stack systems, usually with a finance or public-sector problem in mind.</p>
+          <p>Recently I led our team to the Smart India Hackathon 2025 Grand Finale with <a href="#p-jal">Jal Shakti</a>, a groundwater forecasting platform,<sup class="ref"><a href="#ref-1">[1]</a></sup> and our project <a href="#p-cryptoshift">CryptoShift</a>, a quantum-safe migration framework for financial systems, placed 1st Runner-Up at IEEE YESIST12.</p>
+          <p>Before VJTI, I did a Diploma in IT at Government Polytechnic, Nagpur. Long term, I want to work where technology, business and management meet in global finance. Happy to chat about any of it, here on the Talk tab or over email.</p>
         </section>
 
         <nav class="toc" aria-label="Contents">
@@ -338,7 +338,7 @@
         <div class="ib-title">Aditya Kulkarni</div>
         <figure>
           <img src="Aditya_portfolio.jpg" alt="Portrait of Aditya Kulkarni" />
-          <figcaption>Kulkarni in 2025</figcaption>
+          <figcaption>Me, 2025</figcaption>
         </figure>
         <dl>
           <dt>Based in</dt><dd>Mumbai, India</dd>
@@ -359,7 +359,7 @@
       <div class="plate rv" id="plate">
         <div class="plate-in">
           <div class="map-wrap">
-            <svg id="map" viewBox="0 0 560 630" role="img" aria-label="Constellation map of milestones across India, from Vidarbha and Nagpur to Mumbai"></svg>
+            <svg id="map" viewBox="0 0 560 630" role="img" aria-label="Constellation map of milestones across India: Akola, Nagpur, Mumbai, Coimbatore and Chandigarh"></svg>
             <svg class="compass" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
               <circle cx="22" cy="22" r="17" fill="none" stroke="#d6b46a" stroke-width=".7"/>
               <path d="M22 4 L25 22 L22 40 L19 22 Z" fill="#d6b46a" opacity=".8"/>
@@ -376,7 +376,7 @@
                 <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0 L10 5 L1 10Z" fill="currentColor"/></svg>
                 <span>Trace the route</span>
               </button>
-              <small>Nagpur → Mumbai → Chandigarh</small>
+              <small>Akola · Nagpur · Mumbai · Coimbatore · Chandigarh</small>
             </div>
           </div>
         </div>
@@ -549,7 +549,6 @@
     </section>
 
     <footer>
-      <span>Text is available under the Aditya Kulkarni License; additional terms may apply.</span>
       <a href="mailto:abkulkarni_b23@ce.vjti.ac.in">Contact</a>
       <a href="https://github.com/aditya06k" target="_blank" rel="noopener">GitHub</a>
       <a href="#top">Back to top ↑</a>
@@ -655,17 +654,17 @@
   el('path',{d,class:'land'},g);
 
   // city labels
-  [['NAGPUR',79.09,21.15,14,34],['MUMBAI',72.84,19.02,-64,-12],['CHANDIGARH',76.78,30.73,-30,20]].forEach(([n,lo,la,dx,dy])=>{ const [x,y]=P(lo,la); const t=el('text',{x:x+dx,y:y+dy,class:'city'}); t.textContent=n; });
+  [['AKOLA',77.0,20.7,6,17],['NAGPUR',79.09,21.15,14,34],['MUMBAI',72.84,19.02,-70,3],['COIMBATORE',76.96,11.02,-30,20],['CHANDIGARH',76.78,30.73,-74,4]].forEach(([n,lo,la,dx,dy])=>{ const [x,y]=P(lo,la); const t=el('text',{x:x+dx,y:y+dy,class:'city'}); t.textContent=n; });
 
   // milestones (chronological)
   const M=[
-    {id:'cricket',lon:77.3,lat:20.6,yr:'2018',when:'2018 – 19',what:'District cricket, U-15',det:'Vidarbha. Taught focus, discipline and how to handle pressure.',lx:-34,ly:-10},
+    {id:'cricket',lon:77.0,lat:20.7,yr:'2018',when:'2018 – 19',what:'District cricket, U-15',det:'Akola. Taught me focus and how to handle pressure.',lx:-34,ly:-10},
     {id:'gpn',lon:79.09,lat:21.15,yr:'2021',when:'2021 – 24',what:'Diploma in IT — GP Nagpur',det:'95.45%, State Merit Rank 170.',lx:10,ly:18},
-    {id:'rb',lon:80.6,lat:23.0,yr:'2024',when:'Jan – Apr 2024',what:'Full-stack intern — RB Tech',det:'Remote. HTML, CSS, JS, Bootstrap, PHP.',lx:10,ly:-8},
-    {id:'vjti',lon:72.84,lat:19.02,yr:'2024',when:'2024 – present',what:'B.Tech CS — VJTI Mumbai',det:'Moved west, 700 km of rail later.',lx:-36,ly:4},
-    {id:'sih',lon:74.4,lat:17.7,yr:'2025',when:'2025',what:'SIH Grand Finalist — Jal Shakti',det:'Team lead, CodeRangers VJTI. Problem SIH25068, Ministry of Jal Shakti.',lx:10,ly:14},
-    {id:'ieee',lon:76.78,lat:30.73,yr:'2026',when:'2026',what:'1st Runner-Up — CryptoShift',det:'IEngage Track, Chandigarh. Quantum-safe migration for finance.',lx:10,ly:-8},
-    {id:'now',lon:71.2,lat:16.4,yr:'now',when:'Now →',what:'Building: PQ security & agentic finance',det:'CBOM scanner, PQ-TLS simulator, InvoSense, GramSuraksha.',lx:-30,ly:16,now:true},
+    {id:'rb',lon:79.6,lat:21.75,yr:'2024',when:'Jan – Apr 2024',what:'Full-stack intern — RB Tech',det:'Remote, from Nagpur. HTML, CSS, JS, Bootstrap, PHP.',lx:10,ly:-8},
+    {id:'vjti',lon:72.84,lat:19.02,yr:'2024',when:'2024 – present',what:'B.Tech CS — VJTI Mumbai',det:'Moved west, 800 km of rail later.',lx:-34,ly:16},
+    {id:'sih',lon:76.96,lat:11.02,yr:'2025',when:'2025',what:'SIH Grand Finale — Jal Shakti',det:'Coimbatore, Tamil Nadu. Team lead, CodeRangers VJTI.',lx:10,ly:4},
+    {id:'ieee',lon:76.78,lat:30.73,yr:'2026',when:'2026',what:'IEEE YESIST12 — 1st Runner-Up',det:'Chandigarh. CryptoShift, quantum-safe migration for finance.',lx:10,ly:-8},
+    {id:'now',lon:73.3,lat:19.55,yr:'now',when:'Now',what:'Building in Mumbai',det:'Post-quantum security and agentic finance tools.',lx:-24,ly:-8,now:true},
   ].map(m=>({...m,xy:P(m.lon,m.lat)}));
 
   // constellation edges
